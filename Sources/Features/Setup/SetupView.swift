@@ -165,7 +165,7 @@ struct SetupView: View {
                         .font(SK.Font.display(30))
                         .foregroundStyle(SK.Palette.ivory)
                         .frame(maxWidth: 110)
-                        .onChange(of: targetText) { _, text in
+                        .onChangeCompat(of: targetText) { _, text in
                             if targetFocused, let v = Double(text.replacingOccurrences(of: ",", with: ".")), v > 0 {
                                 setTarget(mb: v)
                             }

@@ -75,7 +75,7 @@ struct HomeView: View {
                     await model.add(urls: copies)
                 }
             }
-            .onChange(of: pickerItems) { _, newItems in
+            .onChangeCompat(of: pickerItems) { _, newItems in
                 guard !newItems.isEmpty else { return }
                 let items = newItems
                 pickerItems = []
