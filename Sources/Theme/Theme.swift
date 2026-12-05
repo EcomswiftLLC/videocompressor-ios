@@ -111,5 +111,12 @@ enum SKAppearance {
         UINavigationBar.appearance().scrollEdgeAppearance = nav
         UINavigationBar.appearance().compactAppearance = nav
         UINavigationBar.appearance().tintColor = UIColor(hex: 0xE6C98B)
+        // Below iOS 26 nothing blurs what scrolls under a clear bar, so it takes the screen colour once content is behind it.
+        if #unavailable(iOS 26.0) {
+            let scrolled = UINavigationBarAppearance(barAppearance: nav)
+            scrolled.backgroundColor = UIColor(SK.Palette.ink)
+            UINavigationBar.appearance().standardAppearance = scrolled
+            UINavigationBar.appearance().compactAppearance = scrolled
+        }
     }
 }
