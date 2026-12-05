@@ -29,7 +29,7 @@ CHAMPAGNE = (230, 201, 139)
 
 # (capture name, headline lines, supporting line). Copy is limited to what the app does (SPEC.md, App 5).
 SLIDES = [
-    ("home-filled", ["Make big videos", "small."], "Pick a clip, pick a size. Free, no account."),
+    ("home-filled", ["Make big videos", "small."], "Pick a clip, pick a size. No account needed."),
     ("setup-target", ["Pick the exact", "size."], "Drag to a size in MB and Shrinkly aims for it."),
     ("setup-presets", ["A preset for", "every app."], "WhatsApp, Telegram, Discord, Email, Reels, TikTok, X and more."),
     ("setup-advanced", ["Every detail,", "your call."], "Resolution, frame rate, H.264 or HEVC, audio and metadata."),
@@ -38,7 +38,7 @@ SLIDES = [
     ("compare", ["Check quality", "before you save."], "Slide between the original and the compressed video."),
     ("batch", ["Shrink a whole", "batch at once."], "Queue many videos and watch your saved total grow."),
     ("formats", ["Opens MKV, AVI,", "WebM and more."], "Most video files, saved as an MP4 that plays everywhere."),
-    ("settings", ["Free, private,", "no sign-up."], "Ads keep Shrinkly free. DRM-protected videos cannot be processed."),
+    ("settings", ["Private by design,", "no sign-up."], "No account to make. DRM-protected videos cannot be processed."),
 ]
 
 # Captures whose bottom edge carries pinned controls are shown whole instead of bleeding off the slide.
