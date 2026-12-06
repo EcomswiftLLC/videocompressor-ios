@@ -23,7 +23,7 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | Privacy Policy URL | https://ecomswiftllc.github.io/shrinkly/privacy/ | |
 | Terms of Use | https://ecomswiftllc.github.io/shrinkly/terms/ (add as a link in the description area or EULA field if wanted; Apple's standard EULA applies by default) | |
 | Open-source licences | https://ecomswiftllc.github.io/shrinkly/licenses/ | |
-| Platforms | iPhone and iPad (universal), iOS 17.0 or later | |
+| Platforms | iPhone and iPad (universal), iOS 16.0 or later | |
 
 Fallback names if Apple says "Video Compressor: Shrinkly" is taken: "Video Compressor & Resizer: Shrinkly" (36); "Video Compressor: Shrinkly" (26); "Compress Video Size: Shrinkly" (29). Keep the keywords-first, brand-last pattern. (The SPEC's first candidate "Video Compressor & Resizer: Shrinkly" is 36 characters and does not fit the 30 limit.)
 
