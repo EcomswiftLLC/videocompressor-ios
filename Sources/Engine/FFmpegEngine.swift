@@ -9,6 +9,7 @@ final class FFCancelFlag: @unchecked Sendable {
         pointer.initialize(to: 0)
     }
     func cancel() { pointer.pointee = 1 }
+    var isCancelled: Bool { pointer.pointee != 0 }
     deinit { pointer.deallocate() }
 }
 
@@ -59,7 +60,8 @@ final class FFmpegEngine: TranscodeEngine {
                 }, context.toOpaque(), flag.pointer, &errorBuffer, Int32(errorBuffer.count))
             }
         }
-        if result == 1 {
+        // The C loop stops reading when asked. A cancel that lands while the file is being closed counts too.
+        if result == 1 || (result == 0 && flag.isCancelled) {
             try? FileManager.default.removeItem(at: job.output)
             throw TranscodeError.cancelled
         }

@@ -41,12 +41,6 @@ jobs:
           echo "PHONE=$PHONE" >> "$GITHUB_ENV"
           xcrun simctl boot "$PHONE"
           xcrun simctl bootstatus "$PHONE" -b
-      - name: AVFoundation header notes on cancelling (temporary diagnostic)
-        run: |
-          H="$(xcrun --sdk iphonesimulator --show-sdk-path)/System/Library/Frameworks/AVFoundation.framework/Headers"
-          grep -n -B22 -E "^- \(void\)cancelReading" "$H/AVAssetReader.h" || true
-          grep -n -B24 -E "^- \(void\)cancelWriting" "$H/AVAssetWriter.h" || true
-          grep -n -B22 -E "^- \(void\)markAsFinished|requestMediaDataWhenReadyOnQueue" "$H/AVAssetWriterInput.h" || true
       - name: Unit tests on iOS 16
         run: |
           set -o pipefail

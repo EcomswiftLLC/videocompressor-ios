@@ -24,10 +24,8 @@ final class NativeSession: @unchecked Sendable {
     private let job: TranscodeJob
     private let progress: @Sendable (ProgressUpdate) -> Void
     private let lock = NSLock()
-    private let avLock = NSLock()
     private var cancelledFlag = false
-    private var reader: AVAssetReader?
-    private var writer: AVAssetWriter?
+    private var pumps: [TrackPump] = []
     private var lastReported: Double = -1
 
     init(job: TranscodeJob, progress: @escaping @Sendable (ProgressUpdate) -> Void) {
@@ -35,16 +33,21 @@ final class NativeSession: @unchecked Sendable {
         self.progress = progress
     }
 
+    /// Only raises the flag and asks the pumps to stop. The reader and writer are cancelled by `run()` after both pumps
+    /// have finished: cancelling the writer from here could leave a waiting pump that is never called again (the job
+    /// then never returns), and could land in the middle of a read or an append.
     func cancel() {
         lock.lock()
         cancelledFlag = true
-        let r = reader
-        let w = writer
         lock.unlock()
-        // AVAssetReader crashes if cancelReading() lands while startReading() is still running on another thread.
-        avLock.lock(); defer { avLock.unlock() }
-        r?.cancelReading()
-        w?.cancelWriting()
+        stopPumps()
+    }
+
+    private func stopPumps() {
+        lock.lock()
+        let running = pumps
+        lock.unlock()
+        running.forEach { $0.stop() }
     }
 
     private var isCancelled: Bool {
@@ -210,25 +213,16 @@ final class NativeSession: @unchecked Sendable {
             if let items = try? await asset.load(.metadata) { writer.metadata = items }
         }
 
-        lock.lock()
-        self.reader = reader
-        self.writer = writer
-        lock.unlock()
         if isCancelled { throw TranscodeError.cancelled }
 
-        // Start both sides while holding avLock so a cancel cannot hit the reader mid-start (that crashed AVFoundation).
-        avLock.lock()
         guard writer.startWriting() else {
-            avLock.unlock()
             throw TranscodeError.map(writer.error ?? TranscodeError.failed("Writing could not start."))
         }
         guard reader.startReading() else {
             writer.cancelWriting()
-            avLock.unlock()
             throw TranscodeError.map(reader.error ?? TranscodeError.failed("Reading could not start."))
         }
         writer.startSession(atSourceTime: CMTime(seconds: startSeconds, preferredTimescale: 600))
-        avLock.unlock()
         if isCancelled {
             writer.cancelWriting()
             reader.cancelReading()
@@ -238,12 +232,21 @@ final class NativeSession: @unchecked Sendable {
         // MARK: pump samples
         await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
             let group = DispatchGroup()
-            pump(input: vIn, output: vOut, label: "shrinkly.video", group: group, isVideo: true, start: startSeconds, span: span)
+            var started = [pump(input: vIn, output: vOut, writer: writer, label: "shrinkly.video", group: group, isVideo: true, start: startSeconds, span: span)]
             if let aIn, let audioOut {
-                pump(input: aIn, output: audioOut, label: "shrinkly.audio", group: group, isVideo: false, start: startSeconds, span: span)
+                started.append(pump(input: aIn, output: audioOut, writer: writer, label: "shrinkly.audio", group: group, isVideo: false, start: startSeconds, span: span))
             }
+            lock.lock()
+            pumps = started
+            let cancelledMeanwhile = cancelledFlag
+            lock.unlock()
+            // A cancel that arrived before the pumps were listed did not reach them.
+            if cancelledMeanwhile { stopPumps() }
             group.notify(queue: .global(qos: .userInitiated)) { cont.resume() }
         }
+        lock.lock()
+        pumps = []
+        lock.unlock()
 
         if isCancelled {
             writer.cancelWriting()
@@ -258,6 +261,8 @@ final class NativeSession: @unchecked Sendable {
             throw TranscodeError.map(writer.error ?? TranscodeError.failed("Writing failed."))
         }
         await writer.finishWriting()
+        // A cancel that landed while the file was being closed still counts; the caller removes the file.
+        if isCancelled { throw TranscodeError.cancelled }
         if writer.status != .completed {
             throw TranscodeError.map(writer.error ?? TranscodeError.failed("Writing did not finish."))
         }
@@ -265,46 +270,30 @@ final class NativeSession: @unchecked Sendable {
         return job.output
     }
 
+    /// Starts moving one track's samples from the reader to the writer.
     private func pump(
         input: AVAssetWriterInput,
         output: AVAssetReaderOutput,
+        writer: AVAssetWriter,
         label: String,
         group: DispatchGroup,
         isVideo: Bool,
         start: Double,
         span: Double
-    ) {
-        group.enter()
-        let queue = DispatchQueue(label: label)
-        var finished = false
-        input.requestMediaDataWhenReady(on: queue) { [weak self] in
-            guard let self else { return }
-            if finished { return }
-            while input.isReadyForMoreMediaData {
-                if self.isCancelled {
-                    finished = true
-                    input.markAsFinished()
-                    group.leave()
-                    return
-                }
-                guard let sample = output.copyNextSampleBuffer() else {
-                    finished = true
-                    input.markAsFinished()
-                    group.leave()
-                    return
-                }
-                if isVideo, span > 0 {
-                    let pts = CMSampleBufferGetPresentationTimeStamp(sample).seconds
-                    self.report((pts - start) / span)
-                }
-                if !input.append(sample) {
-                    finished = true
-                    input.markAsFinished()
-                    group.leave()
-                    return
-                }
+    ) -> TrackPump {
+        let pump = TrackPump(input: input, writer: writer, queue: DispatchQueue(label: label), group: group)
+        pump.start { [weak self] in
+            guard let self, !self.isCancelled, let sample = output.copyNextSampleBuffer() else { return false }
+            if isVideo, span > 0 {
+                let pts = CMSampleBufferGetPresentationTimeStamp(sample).seconds
+                self.report((pts - start) / span)
             }
+            if input.append(sample) { return true }
+            // The writer failed: the other track would wait for it for ever.
+            self.stopPumps()
+            return false
         }
+        return pump
     }
 
     private func report(_ raw: Double) {
@@ -323,5 +312,47 @@ final class NativeSession: @unchecked Sendable {
         case 59.9..<60.0: return CMTime(value: 1001, timescale: 60_000)
         default: return CMTime(value: 1, timescale: CMTimeScale(max(1, Int(fps.rounded()))))
         }
+    }
+}
+
+/// One track's reader-to-writer loop. The writer input is only fed and finished on this pump's own serial queue, and the
+/// pump leaves the group exactly once, whether it ran out of samples, failed or was stopped.
+private final class TrackPump: @unchecked Sendable {
+    private let input: AVAssetWriterInput
+    private let writer: AVAssetWriter
+    private let queue: DispatchQueue
+    private let group: DispatchGroup
+    /// Read and written on `queue` only.
+    private var finished = false
+
+    init(input: AVAssetWriterInput, writer: AVAssetWriter, queue: DispatchQueue, group: DispatchGroup) {
+        self.input = input
+        self.writer = writer
+        self.queue = queue
+        self.group = group
+    }
+
+    /// `moveOne` moves one sample across and returns false when there is nothing more to move.
+    func start(_ moveOne: @escaping () -> Bool) {
+        group.enter()
+        input.requestMediaDataWhenReady(on: queue) { [weak self] in
+            guard let self else { return }
+            while !self.finished, self.input.isReadyForMoreMediaData {
+                if !moveOne() { self.finish() }
+            }
+        }
+    }
+
+    /// Ends the loop from outside. A waiting writer input may never run its block again, so the pump finishes itself.
+    func stop() {
+        queue.async { self.finish() }
+    }
+
+    private func finish() {
+        if finished { return }
+        finished = true
+        // markAsFinished raises an exception on a writer that is no longer writing.
+        if writer.status == .writing { input.markAsFinished() }
+        group.leave()
     }
 }
