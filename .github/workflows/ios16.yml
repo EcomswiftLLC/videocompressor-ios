@@ -41,11 +41,17 @@ jobs:
           echo "PHONE=$PHONE" >> "$GITHUB_ENV"
           xcrun simctl boot "$PHONE"
           xcrun simctl bootstatus "$PHONE" -b
+      - name: AVFoundation header notes on cancelling (temporary diagnostic)
+        run: |
+          H="$(xcrun --sdk iphonesimulator --show-sdk-path)/System/Library/Frameworks/AVFoundation.framework/Headers"
+          grep -n -B22 -E "^- \(void\)cancelReading" "$H/AVAssetReader.h" || true
+          grep -n -B24 -E "^- \(void\)cancelWriting" "$H/AVAssetWriter.h" || true
+          grep -n -B22 -E "^- \(void\)markAsFinished|requestMediaDataWhenReadyOnQueue" "$H/AVAssetWriterInput.h" || true
       - name: Unit tests on iOS 16
         run: |
           set -o pipefail
           XCTR=$(find build/dd/Build/Products -maxdepth 1 -name "*.xctestrun" | head -1)
-          xcodebuild test-without-building -xctestrun "$XCTR" -destination "id=$PHONE" -only-testing:ShrinklyTests -test-timeouts-enabled YES -default-test-execution-time-allowance 150 -maximum-test-execution-time-allowance 240 2>&1 | tee build/unit16.log | grep --line-buffered -E "error:|failed|Executed|TEST " | tail -n 100
+          xcodebuild test-without-building -resultBundlePath build/unit16.xcresult -xctestrun "$XCTR" -destination "id=$PHONE" -only-testing:ShrinklyTests -test-timeouts-enabled YES -default-test-execution-time-allowance 150 -maximum-test-execution-time-allowance 240 2>&1 | tee build/unit16.log | grep --line-buffered -E "error:|failed|Executed|TEST " | tail -n 100
         timeout-minutes: 30
       - name: UI tests on iOS 16
         if: (success() || failure()) && env.PHONE != ''
@@ -70,4 +76,11 @@ jobs:
           path: |
             shots16
             build/*.log
+          if-no-files-found: ignore
+      # If a unit test hangs or crashes, the result bundle holds the stack samples.
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ios16-unit-xcresult
+          path: build/unit16.xcresult
           if-no-files-found: ignore

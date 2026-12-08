@@ -160,6 +160,84 @@ final class NativeEngineTests: XCTestCase {
         }
     }
 
+    /// Cancel must always end the job, whenever it lands: before the first sample, in the middle of the encode, or
+    /// while the file is being closed. A job that never returns leaves the person stuck on the progress screen.
+    func testCancelAtManyMomentsAlwaysFinishes() async throws {
+        executionTimeAllowance = 240
+        let src = try await SyntheticVideo.make(.init(duration: 6, width: 640, height: 360, bitrate: 2_000_000, name: "cancel-many"))
+        let info = try await probe(src)
+        XCTAssertTrue(info.hasAudio, "two tracks are needed: the video and audio pumps wait on each other")
+        // Negative values are progress marks (cancel when the encode reaches them), the rest are delays in seconds.
+        let moments: [Double] = [0, 0.002, 0.01, 0.03, 0.08, 0.15, 0.3, 0.6, -0.01, -0.25, -0.5, -0.75, -0.95, -0.999]
+        let started = Date()
+        var cancelled = 0
+
+        for round in 1...4 {
+            if round > 1, Date().timeIntervalSince(started) > 90 { break }
+            for moment in moments {
+                let label = moment < 0 ? "round \(round), progress \(-moment)" : "round \(round), after \(moment) s"
+                let dir = outputDir()
+                let canceller = Canceller()
+                let finished = expectation(description: label)
+                let task = Task { () -> Result<CompressionResult, Error> in
+                    defer { finished.fulfill() }
+                    do {
+                        return .success(try await CompressionRunner.run(info: info, settings: CompressionSettings(), outputDirectory: dir) { update in
+                            if moment < 0, update.fraction >= -moment { canceller.cancel() }
+                        })
+                    } catch {
+                        return .failure(error)
+                    }
+                }
+                canceller.attach { task.cancel() }
+                if moment >= 0 {
+                    try await Task.sleep(nanoseconds: UInt64(moment * 1_000_000_000))
+                    task.cancel()
+                }
+                // A hard limit: a hung job cannot be awaited, so fail here and stop.
+                let waited = await XCTWaiter.fulfillment(of: [finished], timeout: 30)
+                guard waited == .completed else {
+                    XCTFail("\(label): the job did not finish within 30 s of being cancelled")
+                    return
+                }
+                switch await task.value {
+                case .success(let result):
+                    XCTAssertTrue(FileManager.default.fileExists(atPath: result.outputURL.path), "\(label): no output file")
+                case .failure(let error):
+                    cancelled += 1
+                    XCTAssertEqual(TranscodeError.map(error), .cancelled, label)
+                    let leftovers = (try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? []
+                    XCTAssertTrue(leftovers.isEmpty, "\(label): cancelled job left \(leftovers)")
+                }
+                try? FileManager.default.removeItem(at: dir)
+            }
+        }
+        XCTAssertGreaterThanOrEqual(cancelled, 8, "too few cancels landed while a job was running")
+    }
+
+    /// Cancels a task from its own progress callback, also when the callback comes before the task handle is stored.
+    private final class Canceller: @unchecked Sendable {
+        private let lock = NSLock()
+        private var action: (() -> Void)?
+        private var requested = false
+
+        func attach(_ action: @escaping () -> Void) {
+            lock.lock()
+            self.action = action
+            let now = requested
+            lock.unlock()
+            if now { action() }
+        }
+
+        func cancel() {
+            lock.lock()
+            requested = true
+            let action = self.action
+            lock.unlock()
+            action?()
+        }
+    }
+
     func testProgressIsReportedMonotonic() async throws {
         let src = try await SyntheticVideo.make(.init(duration: 6, name: "progress"))
         let info = try await probe(src)
