@@ -27,8 +27,6 @@ All processing happens on your device: reading the video (including formats such
 
 While a video is being processed, Shrinkly keeps temporary working files in the app's own storage on your device. They are deleted when the job finishes, is cancelled, or the app next starts. The running total of space saved (the "You saved" counter) and your recent settings are stored on your device only.
 
-If after saving a result you choose to delete the original video, iOS asks you to confirm and Shrinkly may ask for photo library access for that purpose. Deleting is never done without your confirmation.
-
 When you save or share a result, Shrinkly gives the file to your photo library, the Files app or the iOS share sheet. Where it goes after that is your choice. We do not receive it.
 
 Files that are protected by digital rights management (DRM), such as purchased or rented video from streaming and download stores, cannot be read by Shrinkly. Shrinkly does not try to bypass any protection.

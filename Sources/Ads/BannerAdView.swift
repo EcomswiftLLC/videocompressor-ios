@@ -66,8 +66,6 @@ enum BannerSizing {
     /// Upper bound for the inline adaptive height, so a banner never dominates a browse screen.
     static let inlineMaxHeight: CGFloat = 150
     /// Spacing kept around an inline banner once it shows (at least 16 pt from neighbouring rows).
-    static let inlineTopSpacing: CGFloat = 24
-    static let inlineBottomSpacing: CGFloat = 16
 }
 
 // MARK: - Slot (one BannerView per screen)
@@ -179,12 +177,12 @@ final class BannerAdSlot: NSObject, ObservableObject, BannerViewDelegate {
 
 // MARK: - SwiftUI views
 
-/// Adaptive banner for browse screens only (Home, My Resumes, Templates, Cover Letters, Profile).
+/// Adaptive banner for the Home screen only.
 ///
 /// Takes zero height until an ad has loaded, and stays collapsed when the unit id is missing, consent does not allow ads,
 /// or the SDK has not finished starting. Place it as the last item of scrolling content (inline adaptive size),
 /// never next to a primary button, never on empty, no-results or error states, and never on the editor, preview or
-/// export screens. Prefer `CKInlineBanner`, which adds the spacing and the "Advertisement" label.
+/// export screens.
 @MainActor
 struct BannerAdView: View {
     @StateObject private var ownSlot = BannerAdSlot()
@@ -209,32 +207,6 @@ struct BannerAdView: View {
 
     var body: some View {
         BannerAdContent(slot: externalSlot ?? ownSlot, spacing: spacing, showsLabel: showsLabel)
-    }
-}
-
-/// End-of-content banner with built-in spacing: 24 pt above, 16 pt below and a small "Advertisement" label,
-/// all only while an ad is showing. Collapses to nothing otherwise. Use this on every browse screen.
-@MainActor
-struct CKInlineBanner: View {
-    @StateObject private var ownSlot = BannerAdSlot()
-    private let externalSlot: BannerAdSlot?
-
-    init() { self.externalSlot = nil }
-
-    /// Pass the screen's own slot when the banner sits inside a List.
-    init(slot: BannerAdSlot) { self.externalSlot = slot }
-
-    var body: some View {
-        BannerAdContent(
-            slot: externalSlot ?? ownSlot,
-            spacing: EdgeInsets(
-                top: BannerSizing.inlineTopSpacing,
-                leading: 0,
-                bottom: BannerSizing.inlineBottomSpacing,
-                trailing: 0
-            ),
-            showsLabel: true
-        )
     }
 }
 

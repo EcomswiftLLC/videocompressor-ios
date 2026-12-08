@@ -34,13 +34,13 @@ enum FormatSupport {
 
 enum OutputNaming {
     /// "Holiday.mkv" -> "Holiday-shrunk.mp4", unique inside `directory`.
-    static func outputURL(for original: String, in directory: URL, container: ContainerKind = .mp4) -> URL {
+    static func outputURL(for original: String, in directory: URL) -> URL {
         let base = (original as NSString).deletingPathExtension
         let clean = sanitized(base.isEmpty ? "Video" : base)
-        var candidate = directory.appendingPathComponent("\(clean)-shrunk").appendingPathExtension(container.fileExtension)
+        var candidate = directory.appendingPathComponent("\(clean)-shrunk").appendingPathExtension("mp4")
         var n = 2
         while FileManager.default.fileExists(atPath: candidate.path) {
-            candidate = directory.appendingPathComponent("\(clean)-shrunk-\(n)").appendingPathExtension(container.fileExtension)
+            candidate = directory.appendingPathComponent("\(clean)-shrunk-\(n)").appendingPathExtension("mp4")
             n += 1
         }
         return candidate

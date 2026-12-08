@@ -8,6 +8,7 @@ struct ShrinklyApp: App {
 
     init() {
         SKAppearance.configure()
+        ReviewTracker.shared.recordSessionStart()
         // Imports and outputs left over from an earlier session are no longer needed.
         Workspace.clearAll()
     }

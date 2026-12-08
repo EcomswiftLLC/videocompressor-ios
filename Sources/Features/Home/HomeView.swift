@@ -9,6 +9,7 @@ struct HomeView: View {
     @State private var showFiles = false
     @State private var showSettings = false
     @State private var showFormats = false
+    @State private var showSamples = false
     @State private var dropTargeted = false
 
     var body: some View {
@@ -67,6 +68,13 @@ struct HomeView: View {
             }
             .sheet(isPresented: $showSettings) { SettingsView() }
             .sheet(isPresented: $showFormats) { FormatsView() }
+            .sheet(isPresented: $showSamples) {
+                SamplesSheet { clip in
+                    Task {
+                        if let url = try? SampleClips.copy(clip) { await model.add(urls: [url]) }
+                    }
+                }
+            }
             .fileImporter(isPresented: $showFiles, allowedContentTypes: FileImport.allowedTypes, allowsMultipleSelection: true) { result in
                 guard case .success(let urls) = result else { return }
                 Task {
@@ -120,11 +128,9 @@ struct HomeView: View {
     private func load(_ items: [PhotosPickerItem]) async {
         model.isLoading = true
         var urls: [URL] = []
-        var ids: [String?] = []
         for item in items {
             if let movie = try? await item.loadTransferable(type: PickedMovie.self) {
                 urls.append(movie.url)
-                ids.append(item.itemIdentifier)
             }
         }
         model.isLoading = false
@@ -132,7 +138,7 @@ struct HomeView: View {
             model.loadMessage = "The video couldn't be loaded from Photos. If it is in iCloud, wait for it to download and try again."
             return
         }
-        await model.add(urls: urls, photoIdentifiers: ids)
+        await model.add(urls: urls)
     }
 
     // MARK: sections
@@ -187,12 +193,8 @@ struct HomeView: View {
             .buttonStyle(.skSecondaryWide)
             .accessibilityIdentifier("importFiles")
 
-            if let sample = SampleClips.all().first {
-                Button {
-                    Task {
-                        if let url = try? SampleClips.copy(sample) { await model.add(urls: [url]) }
-                    }
-                } label: {
+            if !SampleClips.all().isEmpty {
+                Button { showSamples = true } label: {
                     Text("Try a sample clip").frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.skQuiet)
@@ -252,6 +254,9 @@ struct HomeView: View {
                     }
                 }
             }
+            Text("Shrinkly is free and shows ads. \(AdDisclosure.export)")
+                .font(SK.Font.caption).foregroundStyle(SK.Palette.mist)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 

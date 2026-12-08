@@ -129,15 +129,13 @@ enum SettingsResolver {
 
         let spec = OutputSpec(
             codec: settings.codec,
-            container: .mp4,
             width: size.width,
             height: size.height,
             fps: fps,
             videoBitrate: videoBitrate,
             audio: hasAudio ? .keep(bitrate: audioBitrate) : .mute,
             stripMetadata: settings.stripMetadata,
-            trim: trim,
-            convertHDRToSDR: true
+            trim: trim
         )
         let estimate = SizeEstimator.estimatedBytes(videoBitrate: videoBitrate, audioBitrate: effectiveAudio, duration: trimDuration)
         return Resolved(spec: spec, estimatedBytes: estimate, alreadySmaller: alreadySmaller, targetTooSmall: tooSmall)

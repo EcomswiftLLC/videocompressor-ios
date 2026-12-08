@@ -26,4 +26,3 @@ Everything else: **No**. In particular: Photos or Videos, Audio Data, Contacts, 
 - Answer per Apple's definitions: data a third-party SDK (Google Mobile Ads) collects counts as collected by the app.
 - Privacy Policy URL: https://ecomswiftllc.github.io/shrinkly/privacy/
 - If a later version adds analytics, a crash reporter, sign-in, an online conversion or any upload, update this file, `PrivacyInfo.xcprivacy`, the policy page and the ASC answers together before submitting.
-- The "delete original after saving" feature uses the photo library's delete request, which can need library access. It reads nothing for us and uploads nothing, so no label changes, but the Photos usage description strings in Info.plist must cover it (main session).

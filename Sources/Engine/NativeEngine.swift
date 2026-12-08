@@ -96,7 +96,7 @@ final class NativeSession: @unchecked Sendable {
         layer.setTransform(t, at: .zero)
         instruction.layerInstructions = [layer]
         comp.instructions = [instruction]
-        let convertHDR = info.isHDR && spec.convertHDRToSDR
+        let convertHDR = info.isHDR
         if convertHDR {
             comp.colorPrimaries = AVVideoColorPrimaries_ITU_R_709_2
             comp.colorTransferFunction = AVVideoTransferFunction_ITU_R_709_2
@@ -159,7 +159,7 @@ final class NativeSession: @unchecked Sendable {
 
         // MARK: writer
         try? FileManager.default.removeItem(at: job.output)
-        let writer = try AVAssetWriter(outputURL: job.output, fileType: spec.container == .mp4 ? .mp4 : .mov)
+        let writer = try AVAssetWriter(outputURL: job.output, fileType: .mp4)
         writer.shouldOptimizeForNetworkUse = true
 
         var compression: [String: Any] = [

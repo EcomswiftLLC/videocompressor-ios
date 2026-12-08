@@ -4,10 +4,9 @@ import UIKit
 
 struct SourceItem: Identifiable, Equatable {
     var info: MediaInfo
-    var photoIdentifier: String? = nil
     var thumbnail: UIImage? = nil
     var id: UUID { info.id }
-    static func == (l: SourceItem, r: SourceItem) -> Bool { l.info == r.info && l.photoIdentifier == r.photoIdentifier }
+    static func == (l: SourceItem, r: SourceItem) -> Bool { l.info == r.info }
 }
 
 enum JobState: Equatable {
@@ -55,19 +54,19 @@ final class AppModel: ObservableObject {
 
     // MARK: adding files
 
-    func add(urls: [URL], photoIdentifiers: [String?] = []) async {
+    func add(urls: [URL]) async {
         guard !urls.isEmpty else { return }
         isLoading = true
         loadMessage = nil
         var problems: [String] = []
-        for (index, url) in urls.enumerated() {
+        for url in urls {
             if items.count >= Self.maxItems {
                 problems.append("You can add up to \(Self.maxItems) videos at once.")
                 break
             }
             do {
                 let info = try await MediaProbe.load(url: url)
-                var item = SourceItem(info: info, photoIdentifier: index < photoIdentifiers.count ? photoIdentifiers[index] : nil)
+                var item = SourceItem(info: info)
                 item.thumbnail = await Thumbnailer.image(for: info, at: min(1, info.duration / 2), maxDimension: 480)
                 items.append(item)
             } catch {
@@ -157,10 +156,12 @@ final class AppModel: ObservableObject {
         runTask?.cancel()
     }
 
+    #if DEBUG
     /// Waits for a running batch (used by tests and debug screens).
     func waitUntilFinished() async {
         await runTask?.value
     }
+    #endif
 
     /// Back to the start. Temporary files are removed; saved videos in Photos or Files are untouched.
     func finish() {

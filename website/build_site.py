@@ -161,7 +161,7 @@ FAQ = [
     ("Why am I asked to watch an ad?",
      "<p>Before a save, share or export, the app offers one short video that you choose to watch. A batch of videos needs one ad. If you choose Not now, nothing is saved and you can try again any time. If no ad is available, for example when you are offline, the export goes ahead anyway. Compressing and previewing never need an ad.</p>"),
     ("Does it change my original video?",
-     "<p>Never. Shrinkly always writes a new file. After you save, it can offer to delete the original, and nothing is deleted unless you confirm.</p>"),
+     "<p>Never. Shrinkly always writes a new file and does not delete or edit the original.</p>"),
     ("Does it need photo library access?",
      "<p>Not to choose videos: you pick them with the iOS photo picker and Shrinkly sees only the ones you choose. To save a result, the app asks for add-only permission, which lets it add videos and does not let it read your library. You can also import from the Files app and save back to Files.</p>"),
     ("What happens if I do not allow tracking?",
@@ -319,7 +319,7 @@ def build_index():
           <div><dt>H.264 for compatibility, HEVC for smaller files</dt><dd>H.264 plays almost everywhere. HEVC makes a smaller file at the same quality, and plays on recent phones, tablets and computers. You choose.</dd></div>
           <div><dt>Control the details</dt><dd>Lower the resolution, reduce 60 frames per second to 30 or 24, change or mute the audio, strip location and other metadata, and trim the clip, when a size target needs more than one lever.</dd></div>
           <div><dt>Progress you can follow</dt><dd>Compression shows progress and an estimate of the time left, and you can cancel at any time.</dd></div>
-          <div><dt>Your originals are safe</dt><dd>Shrinkly always writes a new file. After a save it can offer to delete the original, and only deletes it if you confirm.</dd></div>
+          <div><dt>Your originals are safe</dt><dd>Shrinkly always writes a new file and does not delete or edit the original.</dd></div>
         </dl>
       </div>
     </div>
@@ -336,7 +336,7 @@ def build_index():
             <tbody>
               <tr><th scope="row">Plays natively in iOS</th><td>MP4, MOV, M4V, 3GP, HEVC video, Live Photo video, slo-mo and Cinematic clips, ProRes MOV</td></tr>
               <tr><th scope="row">Opened by the built-in FFmpeg</th><td>MKV, WebM, AVI, WMV, ASF, FLV, MPG and MPEG, VOB, TS, M2TS and MTS, OGV, DV, AV1 (decode), VP8 and VP9</td></tr>
-              <tr><th scope="row">Saved as</th><td>MP4 or MOV, with H.264 or HEVC video and AAC audio</td></tr>
+              <tr><th scope="row">Saved as</th><td>MP4, with H.264 or HEVC video and AAC audio</td></tr>
               <tr><th scope="row">Cannot be processed</th><td>Files protected by DRM (such as store purchases and rentals), and encrypted files that need a password</td></tr>
             </tbody>
           </table>
@@ -425,7 +425,7 @@ def build_support():
         ("Compressing is slow, or it stops",
          "<p>Long videos, 4K video and HEVC take more time, more memory and more battery, and a warm phone slows down to cool off. Keep Shrinkly open and the screen on until the job is finished, make sure your device has free storage of at least the size of the original, and try a lower resolution if a very large file keeps failing. You can cancel at any time and your original stays as it was.</p>"),
         ("Where did my compressed video go?",
-         "<p>If you chose Save to Photos, it is in your photo library, at the end of the Recents album. If you chose Files, it is in the folder you picked. The original is untouched. Shrinkly can offer to delete the original after saving, and only does so if you confirm. Check the new file first.</p>"),
+         "<p>If you chose Save to Photos, it is in your photo library, at the end of the Recents album. If you chose Files, it is in the folder you picked. The original is untouched.</p>"),
         ("H.264 or HEVC?",
          "<p>H.264 plays almost everywhere, including older phones, computers, TVs and every messaging app. HEVC (also called H.265) gives a smaller file at the same quality, but some older devices, websites and apps cannot play it. If you are not sure, choose H.264. If you need the smallest possible file for an Apple device, choose HEVC.</p>"),
         ("Does it remove my location from the video?",

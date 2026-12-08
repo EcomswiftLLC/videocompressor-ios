@@ -96,7 +96,7 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | What's New (1.0) | see below | {n('whats-new')} |
 | Primary category | Photo & Video | |
 | Secondary category | Utilities | |
-| Price | Free, ads (AdMob banner on Home + opt-in rewarded ad before each save, share or export) | |
+| Price | Free, ads (AdMob banner on Home + opt-in rewarded ad before a save or share, when one is available) | |
 | Bundle id | com.ecomswift.shrinkly | |
 | Team | N84NGN3KSH (Ecom Swift LLC) | |
 | Copyright | 2026 Ecom Swift LLC | |
@@ -127,7 +127,7 @@ Honest wording: no star or review claims, no competitor app names, no "AI", no c
 {t['description']}
 ```
 
-Facts behind the wording (re-verify against the shipped build before every submission and edit the copy if a feature was cut): target size by slider and MB field with live estimate, quality mode, nine presets (WhatsApp, Telegram, Discord, Email 25 MB, Instagram/Reels, TikTok, X, YouTube Shorts, Messages), batch queue with a "You saved" total, before/after size and side-by-side compare, H.264 or HEVC, resolution, fps, audio, metadata strip, trim, FFmpeg reading of MKV/AVI/WebM/WMV/FLV/MPEG/TS, never overwrites the original, delete-original prompt after save, four built-in sample clips (`Sources/Resources/Samples`), banner on Home and one opt-in rewarded ad per export (batch = one ad). If trim, the delete-original prompt, "Try a sample clip" or any preset is not in the first build, remove it from the description and review notes.
+Facts behind the wording (re-verify against the shipped build before every submission and edit the copy if a feature was cut): target size by slider and MB field with live estimate, quality mode, nine presets (WhatsApp, Telegram, Discord, Email 25 MB, Instagram/Reels, TikTok, X, YouTube Shorts, Messages), batch queue with a "You saved" total, before/after size and side-by-side compare, H.264 or HEVC, resolution, fps, audio, metadata strip, trim, FFmpeg reading of MKV/AVI/WebM/WMV/FLV/MPEG/TS, never overwrites the original, four built-in sample clips offered in a chooser (`Sources/Resources/Samples`), banner on Home and one opt-in rewarded ad per export when one is loaded (batch = one ad, 2-minute cover). If trim, the sample chooser or any preset is not in the build, remove it from the description and review notes.
 
 ## What's New, version 1.0 ({n('whats-new')})
 

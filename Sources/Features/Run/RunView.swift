@@ -1,7 +1,9 @@
 import SwiftUI
+import StoreKit
 
 struct RunView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.requestReview) private var requestReview
     @State private var startedAt = Date()
     @State private var now = Date()
     @State private var compareJob: Job?
@@ -10,7 +12,6 @@ struct RunView: View {
     @State private var showFiles = false
     @State private var banner: Banner?
     @State private var working = false
-    @State private var offerDelete = false
     @State private var confirmDiscard = false
     @State private var exported = false
 
@@ -50,25 +51,26 @@ struct RunView: View {
         .onAppear { startedAt = Date() }
         .onReceive(ticker) { now = $0 }
         .sheet(item: $compareJob) { job in CompareView(job: job) }
-        .sheet(isPresented: $showShare) { ShareSheet(items: shareItems) { RewardedGate.shared.exportEnded() }.ignoresSafeArea() }
-        .sheet(isPresented: $showFiles) { FilesExporter(urls: model.results.map(\.outputURL)) { showFiles = false; RewardedGate.shared.exportEnded() }.ignoresSafeArea() }
+        .sheet(isPresented: $showShare) {
+            ShareSheet(items: shareItems) { completed in
+                RewardedGate.shared.exportEnded()
+                if completed { showShare = false; succeeded() }
+            }
+            .ignoresSafeArea()
+        }
+        .sheet(isPresented: $showFiles) {
+            FilesExporter(urls: model.results.map(\.outputURL)) { saved in
+                showFiles = false
+                RewardedGate.shared.exportEnded()
+                if saved { succeeded() }
+            }
+            .ignoresSafeArea()
+        }
         .confirmationDialog("Start over?", isPresented: $confirmDiscard, titleVisibility: .visible) {
             Button("Discard and start over", role: .destructive) { model.finish() }
             Button("Keep working", role: .cancel) {}
         } message: {
             Text("Compressed videos that you haven't saved or shared will be deleted.")
-        }
-        .alert("Delete the originals?", isPresented: $offerDelete) {
-            Button("Delete originals", role: .destructive) {
-                Task {
-                    let ids = model.jobs.compactMap { $0.item.photoIdentifier }
-                    let ok = await PhotoSaver.deleteOriginals(localIdentifiers: ids)
-                    banner = Banner(text: ok ? "Originals moved to Recently Deleted." : "Originals were kept.", isError: !ok)
-                }
-            }
-            Button("Keep originals", role: .cancel) {}
-        } message: {
-            Text("The compressed copies are in Photos. Deleted originals stay in Recently Deleted for 30 days.")
         }
     }
 
@@ -217,9 +219,11 @@ struct RunView: View {
                     .buttonStyle(.skSecondaryWide)
                     .accessibilityIdentifier("saveToFiles")
                 }
-                Text("Shrinkly is free because of ads. Saving or sharing asks you to watch one short ad.")
+                Text(AdDisclosure.export)
                     .font(SK.Font.caption).foregroundStyle(SK.Palette.mist)
                     .frame(maxWidth: .infinity, alignment: .center).multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("adDisclosure")
             }
             Button { if model.results.isEmpty || exported { model.finish() } else { confirmDiscard = true } } label: {
                 Text("Compress more videos").frame(maxWidth: .infinity)
@@ -240,7 +244,7 @@ struct RunView: View {
                     for r in model.results { try await PhotoSaver.save(r.outputURL) }
                     exported = true
                     banner = Banner(text: model.results.count > 1 ? "Saved \(model.results.count) videos to Photos." : "Saved to Photos.", isError: false)
-                    if model.jobs.contains(where: { $0.item.photoIdentifier != nil }) { offerDelete = true }
+                    succeeded()
                 } catch {
                     banner = Banner(text: error.localizedDescription, isError: true)
                 }
@@ -258,6 +262,14 @@ struct RunView: View {
 
     private func exportFiles() {
         RewardedGate.shared.requestExport { exported = true; showFiles = true }
+    }
+
+    /// A save or share finished: Apple's review prompt may follow, under `ReviewPolicy`.
+    private func succeeded() {
+        let model = model
+        let ask = requestReview
+        ReviewPrompter.exportSucceeded(isStillShowing: { model.path.last == .run && !model.results.isEmpty },
+                                       request: { ask() })
     }
 }
 

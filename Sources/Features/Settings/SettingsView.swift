@@ -1,7 +1,12 @@
 import SwiftUI
 
+enum AdDisclosure {
+    /// Shown beside every button that goes through the rewarded gate, and in Settings.
+    static let export = "Saving or sharing may ask you to watch a short ad first, when one is available."
+}
+
 enum AppLinks {
-    static let site = URL(string: "https://ecomswiftllc.github.io/shrinkly/")!
+    static let writeReview = URL(string: "https://apps.apple.com/app/id6836742081?action=write-review")!
     static let privacy = URL(string: "https://ecomswiftllc.github.io/shrinkly/privacy/")!
     static let terms = URL(string: "https://ecomswiftllc.github.io/shrinkly/terms/")!
     static let support = URL(string: "https://ecomswiftllc.github.io/shrinkly/support/")!
@@ -32,16 +37,14 @@ struct SettingsView: View {
                         link("Privacy policy", "hand.raised", AppLinks.privacy)
                         divider
                         link("Terms of use", "doc.text", AppLinks.terms)
+                        divider
+                        link("Rate Shrinkly", "star", AppLinks.writeReview)
                     }
                     group("Privacy") {
                         if ads.privacyOptionsRequired {
                             row("Ad privacy choices", "slider.horizontal.3") { ads.presentPrivacyOptions() }
                             divider
                         }
-                        row("Language", "globe") {
-                            if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-                        }
-                        divider
                         row("Clear \"saved\" counter and recent list", "arrow.counterclockwise") { confirmReset = true }
                     }
                     group("Open-source licences") {
@@ -53,6 +56,10 @@ struct SettingsView: View {
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("licencesRow")
                     }
+                    Text("Shrinkly is free and shows ads. \(AdDisclosure.export)")
+                        .font(SK.Font.caption).foregroundStyle(SK.Palette.mist)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("adDisclosure")
                     Text("Shrinkly \(version)\nMade by Ecom Swift LLC")
                         .font(SK.Font.caption).foregroundStyle(SK.Palette.mist)
                         .frame(maxWidth: .infinity)

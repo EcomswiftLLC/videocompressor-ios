@@ -53,9 +53,7 @@ struct SKButtonStyle: ButtonStyle {
 }
 
 extension ButtonStyle where Self == SKButtonStyle {
-    static var skPrimary: SKButtonStyle { SKButtonStyle(kind: .primary) }
     static var skPrimaryWide: SKButtonStyle { SKButtonStyle(kind: .primary, fullWidth: true) }
-    static var skSecondary: SKButtonStyle { SKButtonStyle(kind: .secondary) }
     static var skSecondaryWide: SKButtonStyle { SKButtonStyle(kind: .secondary, fullWidth: true) }
     static var skQuiet: SKButtonStyle { SKButtonStyle(kind: .quiet) }
 }

@@ -163,31 +163,15 @@ enum PhotoSaver {
             throw SaveError.failed(error.localizedDescription)
         }
     }
-
-    /// Asks to delete originals chosen from the Photos picker. iOS shows its own confirmation.
-    static func deleteOriginals(localIdentifiers: [String]) async -> Bool {
-        guard !localIdentifiers.isEmpty else { return false }
-        let status = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
-        guard status == .authorized || status == .limited else { return false }
-        let assets = PHAsset.fetchAssets(withLocalIdentifiers: localIdentifiers, options: nil)
-        guard assets.count > 0 else { return false }
-        do {
-            try await PHPhotoLibrary.shared().performChanges {
-                PHAssetChangeRequest.deleteAssets(assets)
-            }
-            return true
-        } catch {
-            return false
-        }
-    }
 }
 
 struct ShareSheet: UIViewControllerRepresentable {
     let items: [Any]
-    var onFinish: (() -> Void)? = nil
+    /// True when the person completed a share action.
+    var onFinish: ((Bool) -> Void)? = nil
     func makeUIViewController(context: Context) -> UIActivityViewController {
         let vc = UIActivityViewController(activityItems: items, applicationActivities: nil)
-        vc.completionWithItemsHandler = { _, _, _, _ in onFinish?() }
+        vc.completionWithItemsHandler = { _, completed, _, _ in onFinish?(completed) }
         return vc
     }
     func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
@@ -195,7 +179,8 @@ struct ShareSheet: UIViewControllerRepresentable {
 
 struct FilesExporter: UIViewControllerRepresentable {
     let urls: [URL]
-    var onFinish: () -> Void
+    /// True when the files were saved, false when the person cancelled.
+    var onFinish: (Bool) -> Void
     func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
         let vc = UIDocumentPickerViewController(forExporting: urls, asCopy: true)
         vc.delegate = context.coordinator
@@ -204,10 +189,10 @@ struct FilesExporter: UIViewControllerRepresentable {
     func updateUIViewController(_ uiViewController: UIDocumentPickerViewController, context: Context) {}
     func makeCoordinator() -> Coordinator { Coordinator(onFinish: onFinish) }
     final class Coordinator: NSObject, UIDocumentPickerDelegate {
-        let onFinish: () -> Void
-        init(onFinish: @escaping () -> Void) { self.onFinish = onFinish }
-        func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) { onFinish() }
-        func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) { onFinish() }
+        let onFinish: (Bool) -> Void
+        init(onFinish: @escaping (Bool) -> Void) { self.onFinish = onFinish }
+        func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) { onFinish(true) }
+        func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) { onFinish(false) }
     }
 }
 

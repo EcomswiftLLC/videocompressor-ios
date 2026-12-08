@@ -10,11 +10,6 @@ enum VideoCodec: String, CaseIterable, Codable, Identifiable {
     var efficiency: Double { self == .h264 ? 1.0 : 0.62 }
 }
 
-enum ContainerKind: String, CaseIterable, Codable {
-    case mp4, mov
-    var fileExtension: String { rawValue }
-}
-
 enum AudioMode: Equatable, Codable {
     case keep(bitrate: Int)
     case mute
@@ -39,7 +34,6 @@ struct MediaInfo: Equatable, Identifiable {
     var route: EngineRoute
 
     var longSide: Int { max(width, height) }
-    var resolutionLabel: String { "\(width)×\(height)" }
     var shortLabel: String {
         let s = min(width, height)
         switch s {
@@ -60,7 +54,6 @@ enum EngineRoute: String, Equatable {
 /// What the engines are asked to produce. All numbers are final (no "original" placeholders left).
 struct OutputSpec: Equatable {
     var codec: VideoCodec = .h264
-    var container: ContainerKind = .mp4
     var width: Int
     var height: Int
     var fps: Double
@@ -68,7 +61,6 @@ struct OutputSpec: Equatable {
     var audio: AudioMode = .keep(bitrate: 128_000)
     var stripMetadata: Bool = true
     var trim: ClosedRange<Double>? = nil
-    var convertHDRToSDR: Bool = true
 }
 
 enum CompressionMode: Equatable {

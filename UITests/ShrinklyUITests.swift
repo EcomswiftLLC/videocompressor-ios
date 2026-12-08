@@ -59,6 +59,8 @@ final class LandscapeUITests: XCTestCase {
     func testProcessing() { check("processing") }
     func testSettings() { check("settings") }
     func testFormats() { check("formats") }
+    func testSamples() { check("samples") }
+    func testResult() { check("result", settle: 60) }
 }
 
 /// The real first-run path in portrait: Home, a sample clip, the setup screen, a compression, the result with its actions.
@@ -86,6 +88,12 @@ final class FirstRunUITests: XCTestCase {
         XCTAssertTrue(sample.exists, "Home has no sample clip button")
         sample.tap()
 
+        // Every bundled clip is offered, not only the first one.
+        for id in ["rocky-surf.mp4", "night-intersection.mp4", "cloud-field.mp4", "reed-sunset.mp4"] {
+            XCTAssertTrue(app.buttons["sample-\(id)"].waitForExistence(timeout: 15), "Sample chooser lacks \(id)")
+        }
+        app.buttons["sample-rocky-surf.mp4"].tap()
+
         let compress = app.buttons["compressButton"]
         XCTAssertTrue(compress.waitForExistence(timeout: 40), "Setup did not open after choosing the sample clip")
         XCTAssertTrue(app.staticTexts["estimateText"].exists, "Setup shows no size estimate")
@@ -99,6 +107,8 @@ final class FirstRunUITests: XCTestCase {
         XCTAssertTrue(app.buttons["saveToPhotos"].exists, "Result has no Save to Photos button")
         XCTAssertTrue(app.buttons["share"].exists, "Result has no Share button")
         XCTAssertTrue(app.buttons["saveToFiles"].exists, "Result has no Save to Files button")
+        // The ad disclosure is on screen even though no ad can load in this run.
+        XCTAssertTrue(app.staticTexts["adDisclosure"].exists, "Result does not disclose the ad")
 
         let shot = XCTAttachment(image: XCUIScreen.main.screenshot().image)
         shot.name = "result"

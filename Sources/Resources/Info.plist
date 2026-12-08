@@ -53,8 +53,6 @@
 	<false/>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Shrinkly saves your compressed videos to your photo library.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Shrinkly only asks to read your library when you choose to delete the original videos after saving the compressed copies.</string>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>Your data is used to show you more relevant ads. You can use Shrinkly fully without allowing this.</string>
 	<key>GADApplicationIdentifier</key>

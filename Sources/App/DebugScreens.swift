@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Debug builds can open any screen directly with `-skScreen <name>` (used by CI for screenshots and by the UI tests).
 /// Names: home, home-filled, setup, setup-target, setup-presets, setup-advanced, processing, result, compare, batch,
-/// formats, settings, licences. Real sample clips are used, and `result`, `compare` and `batch` run the real engine.
+/// formats, settings, samples, licences. Real sample clips are used, and `result`, `compare` and `batch` run the real engine.
 enum DebugScreens {
     static var requested: String? {
         let value = UserDefaults.standard.string(forKey: "skScreen")
@@ -29,6 +29,7 @@ private struct DebugHost: View {
         Group {
             switch name {
             case "settings": SettingsView()
+            case "samples": SamplesSheet { _ in }
             case "formats": FormatsView()
             case "licences": NavigationStack { LicencesView() }
             case "compare":

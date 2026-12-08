@@ -8,13 +8,13 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | Name | Video Compressor: Shrinkly | 26 of 30 |
 | Subtitle | Shrink MB for WhatsApp & Email | 30 of 30 |
 | Home screen name | Shrinkly | short on purpose, long names truncate |
-| Promotional text | see below | 130 of 170 |
+| Promotional text | see below | 118 of 170 |
 | Keywords | compress,resize,reduce,smaller,size,mp4,mkv,avi,mov,webm,convert,hevc,h264,batch,file,gb,trim,wmv | 97 of 100 |
-| Description | see below | 2511 of 4000 |
+| Description | see below | 2530 of 4000 |
 | What's New (1.0) | see below | 183 of 4000 |
 | Primary category | Photo & Video | |
 | Secondary category | Utilities | |
-| Price | Free, ads (AdMob banner on Home + opt-in rewarded ad before each save, share or export) | |
+| Price | Free, ads (AdMob banner on Home + opt-in rewarded ad before a save or share, when one is available) | |
 | Bundle id | com.ecomswift.shrinkly | |
 | Team | N84NGN3KSH (Ecom Swift LLC) | |
 | Copyright | 2026 Ecom Swift LLC | |
@@ -31,13 +31,13 @@ Subtitle: "Shrink MB for WhatsApp & Email" uses only words that are not in the n
 
 Keyword field rules, checked by code: no word repeated from the name or subtitle, no spaces after commas, no repeated stem, no other app's brand, includes compress, resize, reduce, mp4, mkv and convert. Third-party service names (Telegram, Discord, TikTok and so on) are deliberately NOT in the keyword field, only WhatsApp and Email are in the subtitle at the owner's request. Apple can reject another company's trademark used as a keyword (guideline 2.3.7); if the subtitle is flagged, use "Reduce MB, Send by Email" style copy without WhatsApp.
 
-## Promotional text (130 of 170)
+## Promotional text (118 of 170)
 
 ```
-Pick a size in MB or a preset, shrink a whole batch, and compare before and after. Free, private and made on your iPhone and iPad.
+Pick a size in MB or a preset, shrink a whole batch, and compare before and after. Videos stay on your iPhone or iPad.
 ```
 
-## Description (2511 of 4000)
+## Description (2530 of 4000)
 
 Honest wording: no star or review claims, no competitor app names, no "AI", no claim that every file or protected video works, and the ad model stated plainly. WhatsApp, Telegram, Discord, TikTok and so on appear only as names of presets and the description says that limits change.
 
@@ -61,25 +61,25 @@ CONTROL THE DETAILS
 - H.264 for compatibility, or HEVC for smaller files
 - Lower the resolution, reduce 60 frames per second to 30 or 24, change or mute the audio
 - Strip location and other metadata, and trim the clip
-- Your original is never changed. Shrinkly always saves a new file, and only offers to delete the original after you save
+- Your original is never changed. Shrinkly always saves a new file
 
 OPENS MORE THAN IOS DOES
 - Reads MP4, MOV, M4V and 3GP, and also MKV, WebM, AVI, WMV, FLV, MPEG, TS and more, through a built-in open-source engine
-- Saves as MP4 or MOV, so the result plays on Apple devices and in the apps you share to
+- Saves as MP4, so the result plays on Apple devices and in the apps you share to
 - Videos protected by DRM, such as store purchases and rentals, cannot be processed
 
 PRIVATE BY DESIGN
 Everything happens on your iPhone or iPad. Your videos are not uploaded, there is no cloud queue and there is no account. You choose videos with the iOS photo picker, so Shrinkly sees only the ones you pick, and saving to your library needs add-only access.
 
 FREE, WITH ADS
-Shrinkly is free. Ads from Google AdMob pay for it: a banner on the Home screen and, before you save or share, one short video that you choose to watch. A batch needs one ad. If no ad is available, your export goes ahead. If you allow tracking when iOS asks, the ads may use your advertising identifier. The app works the same either way.
+Shrinkly is free. Ads from Google AdMob pay for it: a banner on the Home screen and, before you save or share, one short video that you choose to watch. A batch needs one ad, and a watched ad also covers further saves and shares for 2 minutes. If no ad is available, your export goes ahead. If you allow tracking when iOS asks, the ads may use your advertising identifier. The app works the same either way.
 
-Try it with the built-in sample clips, no video of your own needed. Shrinkly uses FFmpeg under the LGPL, see Settings > Open-source licences.
+Try it with any of the four built-in sample clips, no video of your own needed. Shrinkly uses FFmpeg under the LGPL, see Settings > Open-source licences.
 
 Questions or ideas? Write to support@ecomswiftllc.com.
 ```
 
-Facts behind the wording (re-verify against the shipped build before every submission and edit the copy if a feature was cut): target size by slider and MB field with live estimate, quality mode, nine presets (WhatsApp, Telegram, Discord, Email 25 MB, Instagram/Reels, TikTok, X, YouTube Shorts, Messages), batch queue with a "You saved" total, before/after size and side-by-side compare, H.264 or HEVC, resolution, fps, audio, metadata strip, trim, FFmpeg reading of MKV/AVI/WebM/WMV/FLV/MPEG/TS, never overwrites the original, delete-original prompt after save, four built-in sample clips (`Sources/Resources/Samples`), banner on Home and one opt-in rewarded ad per export (batch = one ad). If trim, the delete-original prompt, "Try a sample clip" or any preset is not in the first build, remove it from the description and review notes.
+Facts behind the wording (re-verify against the shipped build before every submission and edit the copy if a feature was cut): target size by slider and MB field with live estimate, quality mode, nine presets (WhatsApp, Telegram, Discord, Email 25 MB, Instagram/Reels, TikTok, X, YouTube Shorts, Messages), batch queue with a "You saved" total, before/after size and side-by-side compare, H.264 or HEVC, resolution, fps, audio, metadata strip, trim, FFmpeg reading of MKV/AVI/WebM/WMV/FLV/MPEG/TS, never overwrites the original, four built-in sample clips offered in a chooser (`Sources/Resources/Samples`), banner on Home and one opt-in rewarded ad per export when one is loaded (batch = one ad, 2-minute cover). If trim, the sample chooser or any preset is not in the build, remove it from the description and review notes.
 
 ## What's New, version 1.0 (183 of 4000)
 
@@ -87,28 +87,40 @@ Facts behind the wording (re-verify against the shipped build before every submi
 Welcome to Shrinkly. Shrink videos to a size in MB or a quality level, use presets for WhatsApp, email and more, compress a batch, and compare before and after. Free, with no account.
 ```
 
-## App Review notes (2480 of 4000)
+## App Review notes (3210 of 4000)
 
 ```
-Shrinkly makes videos smaller. There is no account, no login and no demo credentials. Everything works on first launch, and no video library is needed.
+Shrinkly makes videos smaller, on the device. There is no account, no login and nothing to unlock. No video library is needed: four sample clips are built in.
 
-How to test:
-1. Finish the short welcome screens. On Home, tap "Try a sample clip" and choose one of the four clips built into the app (or choose a video from your library, or import a file from Files).
-2. On the setup screen, tap a preset (for example WhatsApp or Email 25 MB), or set a size in MB with the slider. The estimate updates live. Open Advanced for resolution, frame rate, H.264 or HEVC, audio and metadata options.
-3. Tap Compress. Progress and time left are shown and Cancel works. On the result screen you can see the original and new size, and Compare shows the original and the result side by side.
-4. Tap Save (or Share). Batch: add several clips and compress them together; the "You saved" total updates.
+MAIN FLOW
+1. Home: "Try a sample clip" opens a list of all four clips. Or use "Choose videos" (iOS photo picker, up to 20) or "Import from Files".
+2. Compress screen: ten presets under "Where is it going?", or a "Target size" (slider or typed MB) or "Quality" level. The estimate updates live. With several videos, each has a remove button.
+3. Open "Advanced": resolution, frame rate, H.264 or HEVC, sound (keep, smaller, mute), remove location and metadata. Trim appears only for a single clip longer than 2 seconds.
+4. Tap Compress. Progress, time left and Cancel are shown.
+5. Result: Save to Photos, Share, Save to Files. "Compare" on a finished video opens a before/after view: drag the divider, move the frame slider, or tap "Play compressed video". Output is always MP4.
 
-Ads: the app is free and supported by Google AdMob. A banner appears on Home only. Before each save, share or export, the app offers one opt-in rewarded video; a batch is one ad. The video is optional to watch, and if no ad is available (offline, no fill, consent pending), the export simply goes ahead without one. There are no in-app purchases, no subscriptions and no watermark. A Google UMP consent form may appear first in regions where it is required, followed by the App Tracking Transparency prompt; the app works the same whichever choice is made.
+OTHER
+- Drag and drop (iPad): drop video files onto Home from Files, Photos or another window.
+- Home also shows "See all supported formats"; after the first result it shows the total space saved and up to five recent items.
+- Settings (gear): support, privacy, terms, Rate Shrinkly (opens the App Store review page), clear the saved counter, open-source licences, and "Ad privacy choices" only where Google's consent rules require it.
 
-Permissions: Photos (read access through the system photo picker only for the videos the user chooses; add-only access to save results). Tracking (App Tracking Transparency, for ads). The app does not use the camera, the microphone or location.
+ONLY WITH CERTAIN CONTENT OR DEVICES
+- A note appears for HDR videos, when the requested size is very small, or when a video is already compact.
+- A second "Fine-tuning the size" pass runs only if the first result misses the target.
+- Wide screens show all presets in a grid and a two-column layout.
+- MKV, AVI, WebM, WMV, FLV, MPEG, TS and similar files are read with the built-in FFmpeg libraries. DRM-protected video cannot be processed and a message says so.
 
-Open-source software: the app reads formats such as MKV, AVI and WebM with FFmpeg, built LGPL-only (no GPL, no x264/x265) and linked as a dynamic framework. Licences, versions and the source offer are in Settings > Open-source licences and at https://ecomswiftllc.github.io/shrinkly/licenses/ . Build scripts: https://github.com/EcomswiftLLC/ffmpeg-ios-lgpl
+ADS
+Free, with Google AdMob. A banner appears at the bottom of Home once one has loaded. When you tap Save, Share or Save to Files and a rewarded ad has loaded, an alert offers it: "Watch ad" or "Not now". Watching to the end runs the action; "Not now" does nothing. If the ad is closed early, an alert says so, and a quick retry waits up to 6 seconds for the next ad. A watched ad covers further saves and shares for 2 minutes; a batch is one ad. If no ad is available (offline, no fill, consent pending), the action runs at once with no alert, so you may not see an ad during review. The result screen, Home's "How it works" and Settings say an ad may be asked for.
 
-DRM-protected video (for example store purchases) cannot be processed; the app shows a clear message and does not try to bypass protection.
+CONSENT AND TRACKING
+There is no welcome screen. Shortly after Home appears, Google's consent form is shown only where required, then Apple's tracking prompt if ads are allowed. The app works the same either way.
 
-Privacy: videos are processed on the device and are never uploaded. The only network traffic is the Google Mobile Ads SDK. Privacy policy: https://ecomswiftllc.github.io/shrinkly/privacy/
+RATING PROMPT
+Apple's standard prompt only, never from a button. It can be requested after a successful save or share, from the third one on, if the app was installed 2 days ago or opened 3 times, not within 60 seconds of an ad, once per version and at least 120 days apart. Apple decides whether it appears.
 
-Sample clips bundled with the app are from Pexels (Pexels License); credits are in the project documentation.
+PERMISSIONS
+Add-only Photos access (to save results) and Tracking. Videos are chosen with the system picker. No camera, microphone or location access. Videos are never uploaded.
 ```
 
 Contact for review (App Store Connect form): the owner's name, phone and the support address. Sign-in required: No (do not tick it, no demo account).
