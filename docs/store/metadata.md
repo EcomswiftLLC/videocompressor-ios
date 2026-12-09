@@ -6,15 +6,15 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | Field | Value | Characters |
 |---|---|---|
 | Name | Video Compressor: Shrinkly | 26 of 30 |
-| Subtitle | Shrink MB for WhatsApp & Email | 30 of 30 |
+| Subtitle | Shrink MB for Email & Chat | 26 of 30 |
 | Home screen name | Shrinkly | short on purpose, long names truncate |
 | Promotional text | see below | 118 of 170 |
 | Keywords | compress,resize,reduce,smaller,size,mp4,mkv,avi,mov,webm,convert,hevc,h264,batch,file,gb,trim,wmv | 97 of 100 |
-| Description | see below | 2530 of 4000 |
-| What's New (1.0) | see below | 183 of 4000 |
+| Description | see below | 2406 of 4000 |
+| What's New (1.0) | see below | 180 of 4000 |
 | Primary category | Photo & Video | |
 | Secondary category | Utilities | |
-| Price | Free, ads (AdMob banner on Home + opt-in rewarded ad before a save or share, when one is available) | |
+| Price | Free, ads (AdMob banner on the Home screen only; saving, sharing and exporting are never gated) | |
 | Bundle id | com.ecomswift.shrinkly | |
 | Team | N84NGN3KSH (Ecom Swift LLC) | |
 | Copyright | 2026 Ecom Swift LLC | |
@@ -27,9 +27,9 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 
 Fallback names if Apple says "Video Compressor: Shrinkly" is taken: "Video Compressor & Resizer: Shrinkly" (36); "Video Compressor: Shrinkly" (26); "Compress Video Size: Shrinkly" (29). Keep the keywords-first, brand-last pattern. (The SPEC's first candidate "Video Compressor & Resizer: Shrinkly" is 36 characters and does not fit the 30 limit.)
 
-Subtitle: "Shrink MB for WhatsApp & Email" uses only words that are not in the name (Reduce-style words, MB, WhatsApp, Email), so every word adds a search term. Alternatives that also fit 30: "Reduce MB for WhatsApp, Email" (29), "Shrink Size for WhatsApp, Mail" (30), "Resize Clips for Email & Chat" (29).
+Subtitle: "Shrink MB for Email & Chat" uses only words that are not in the name or the keywords (Shrink, MB, Email, Chat), so every word adds a search term. Alternative that also fits 30: "Resize Clips for Email & Chat" (29).
 
-Keyword field rules, checked by code: no word repeated from the name or subtitle, no spaces after commas, no repeated stem, no other app's brand, includes compress, resize, reduce, mp4, mkv and convert. Third-party service names (Telegram, Discord, TikTok and so on) are deliberately NOT in the keyword field, only WhatsApp and Email are in the subtitle at the owner's request. Apple can reject another company's trademark used as a keyword (guideline 2.3.7); if the subtitle is flagged, use "Reduce MB, Send by Email" style copy without WhatsApp.
+Keyword field rules, checked by code: no word repeated from the name or subtitle, no spaces after commas, no repeated stem, no other app's brand, includes compress, resize, reduce, mp4, mkv and convert. Third-party service names (WhatsApp, Telegram, Discord, TikTok and so on) are not used anywhere in the store copy or the screenshot captions (guideline 2.3.7); inside the app they are only preset names. No price words in the name, subtitle, keywords or promotional text, and no other mobile platform is named. The script checks all of this.
 
 ## Promotional text (118 of 170)
 
@@ -37,18 +37,18 @@ Keyword field rules, checked by code: no word repeated from the name or subtitle
 Pick a size in MB or a preset, shrink a whole batch, and compare before and after. Videos stay on your iPhone or iPad.
 ```
 
-## Description (2530 of 4000)
+## Description (2406 of 4000)
 
-Honest wording: no star or review claims, no competitor app names, no "AI", no claim that every file or protected video works, and the ad model stated plainly. WhatsApp, Telegram, Discord, TikTok and so on appear only as names of presets and the description says that limits change.
+Honest wording: no star or review claims, no competitor app names, no third-party service names, no "AI", no claim that every file or protected video works, and the ad model stated plainly: one banner on the Home screen, nothing before a save or share. The presets are described generically and the description says that limits change.
 
 ```
-Make big videos small. Shrinkly shrinks a video to the size you choose, in MB, or by quality, so it fits WhatsApp, an email or a text. It is free, there is no account, and your videos are never uploaded.
+Make big videos small. Shrinkly shrinks a video to the size you choose, in MB, or by quality, so it fits a chat app, an email or a text. It is free, there is no account, and your videos are never uploaded.
 
 SHRINK TO A SIZE
 - Set a target in MB with a slider or by typing it, and see a live estimate before you start
 - Or choose a quality level and let the size follow
 - Shrinkly aims for your target. If a clip cannot reach it without turning to blocks, the app tells you and suggests what to change
-- Presets for WhatsApp, Telegram, Discord, Email (25 MB), Instagram and Reels, TikTok, X, YouTube Shorts and Messages. Services change their limits, so check the preset's target against the app you are sending to
+- Ten ready presets for popular chat apps, social video, email (25 MB), text messages and the smallest possible file. Services change their limits, so check the preset's target against the app you are sending to
 
 BATCH AND "YOU SAVED"
 - Add many videos and compress them in one queue, with progress, time left and a cancel button
@@ -72,22 +72,22 @@ PRIVATE BY DESIGN
 Everything happens on your iPhone or iPad. Your videos are not uploaded, there is no cloud queue and there is no account. You choose videos with the iOS photo picker, so Shrinkly sees only the ones you pick, and saving to your library needs add-only access.
 
 FREE, WITH ADS
-Shrinkly is free. Ads from Google AdMob pay for it: a banner on the Home screen and, before you save or share, one short video that you choose to watch. A batch needs one ad, and a watched ad also covers further saves and shares for 2 minutes. If no ad is available, your export goes ahead. If you allow tracking when iOS asks, the ads may use your advertising identifier. The app works the same either way.
+Shrinkly is free. A banner ad from Google AdMob on the Home screen pays for it, and it is the only ad in the app. Saving, sharing and exporting never wait for an ad. If you allow tracking when iOS asks, the ads may use your advertising identifier. The app works the same either way.
 
 Try it with any of the four built-in sample clips, no video of your own needed. Shrinkly uses FFmpeg under the LGPL, see Settings > Open-source licences.
 
 Questions or ideas? Write to support@ecomswiftllc.com.
 ```
 
-Facts behind the wording (re-verify against the shipped build before every submission and edit the copy if a feature was cut): target size by slider and MB field with live estimate, quality mode, ten presets (WhatsApp, Telegram, Discord, Email 25 MB, Instagram/Reels, TikTok, X, YouTube Shorts, Messages, Smallest), batch queue with a "You saved" total, before/after size and side-by-side compare, H.264 or HEVC, resolution, fps, audio, metadata strip, trim, FFmpeg reading of MKV/AVI/WebM/WMV/FLV/MPEG/TS, never overwrites the original, four built-in sample clips offered in a chooser (`Sources/Resources/Samples`), banner on Home and one opt-in rewarded ad per export when one is loaded (batch = one ad, 2-minute cover). If trim, the sample chooser or any preset is not in the build, remove it from the description and review notes.
+Facts behind the wording (re-verify against the shipped build before every submission and edit the copy if a feature was cut): target size by slider and MB field with live estimate, quality mode, ten presets (chat apps, social video, Email 25 MB, Messages, Smallest; see Sources/Model/Presets.swift), batch queue with a "You saved" total, before/after size and side-by-side compare, H.264 or HEVC, resolution, fps, audio, metadata strip, trim, FFmpeg reading of MKV/AVI/WebM/WMV/FLV/MPEG/TS, never overwrites the original, four built-in sample clips offered in a chooser (`Sources/Resources/Samples`), a banner on the Home screen as the only ad, with saving, sharing and exporting never gated. If trim, the sample chooser or any preset is not in the build, remove it from the description and review notes.
 
-## What's New, version 1.0 (183 of 4000)
+## What's New, version 1.0 (180 of 4000)
 
 ```
-Welcome to Shrinkly. Shrink videos to a size in MB or a quality level, use presets for WhatsApp, email and more, compress a batch, and compare before and after. Free, with no account.
+Welcome to Shrinkly. Shrink videos to a size in MB or a quality level, use presets for chat apps, email and more, compress a batch, and compare before and after. No account needed.
 ```
 
-## App Review notes (3210 of 4000)
+## App Review notes (2956 of 4000)
 
 ```
 Shrinkly makes videos smaller, on the device. There is no account, no login and nothing to unlock. No video library is needed: four sample clips are built in.
@@ -97,7 +97,7 @@ MAIN FLOW
 2. Compress screen: ten presets under "Where is it going?", or a "Target size" (slider or typed MB) or "Quality" level. The estimate updates live. With several videos, each has a remove button.
 3. Open "Advanced": resolution, frame rate, H.264 or HEVC, sound (keep, smaller, mute), remove location and metadata. Trim appears only for a single clip longer than 2 seconds.
 4. Tap Compress. Progress, time left and Cancel are shown.
-5. Result: Save to Photos, Share, Save to Files. "Compare" on a finished video opens a before/after view: drag the divider, move the frame slider, or tap "Play compressed video". Output is always MP4.
+5. Result: Save to Photos, Share, Save to Files. Each one runs as soon as it is tapped. "Compare" on a finished video opens a before/after view: drag the divider, move the frame slider, or tap "Play compressed video". Output is always MP4.
 
 OTHER
 - Drag and drop (iPad): drop video files onto Home from Files, Photos or another window.
@@ -111,13 +111,13 @@ ONLY WITH CERTAIN CONTENT OR DEVICES
 - MKV, AVI, WebM, WMV, FLV, MPEG, TS and similar files are read with the built-in FFmpeg libraries. DRM-protected video cannot be processed and a message says so.
 
 ADS
-Free, with Google AdMob. A banner appears at the bottom of Home once one has loaded. When you tap Save, Share or Save to Files and a rewarded ad has loaded, an alert offers it: "Watch ad" or "Not now". Watching to the end runs the action; "Not now" does nothing. If the ad is closed early, an alert says so, and a quick retry waits up to 6 seconds for the next ad. A watched ad covers further saves and shares for 2 minutes; a batch is one ad. If no ad is available (offline, no fill, consent pending), the action runs at once with no alert, so you may not see an ad during review. The result screen, Home's "How it works" and Settings say an ad may be asked for.
+Free, with Google AdMob. The only ad in the app is a banner at the bottom of the Home screen, shown once one has loaded. No other screen shows an ad. Saving, sharing and exporting are never gated: Save to Photos, Share and Save to Files run at once, every time, for one video or a batch, with no ad, wait or alert before them. Home's "How it works" and Settings say that the Home banner is the only ad.
 
 CONSENT AND TRACKING
 There is no welcome screen. Shortly after Home appears, Google's consent form is shown only where required, then Apple's tracking prompt if ads are allowed. The app works the same either way.
 
 RATING PROMPT
-Apple's standard prompt only, never from a button. It can be requested after a successful save or share, from the third one on, if the app was installed 2 days ago or opened 3 times, not within 60 seconds of an ad, once per version and at least 120 days apart. Apple decides whether it appears.
+Apple's standard prompt only, never from a button. It can be requested after a successful save or share, from the third one on, if the app was installed 2 days ago or opened 3 times, once per version and at least 120 days apart. Apple decides whether it appears.
 
 PERMISSIONS
 Add-only Photos access (to save results) and Tracking. Videos are chosen with the system picker. No camera, microphone or location access. Videos are never uploaded.
@@ -131,7 +131,7 @@ Expected result: 4+.
 
 - In-app controls: Parental Controls No. Age Assurance No.
 - Unrestricted Web Access: No. (The app does not embed a browser. Ads can open a website in Apple's system browser sheet, which is normal for ad SDKs.)
-- User-Generated Content: No. Messaging and Chat: No. Advertising: Yes (Google AdMob, banner and rewarded video).
+- User-Generated Content: No. Messaging and Chat: No. Advertising: Yes (Google AdMob, one banner on the Home screen).
 - Content descriptors, all None: Cartoon or Fantasy Violence, Realistic Violence, Prolonged Graphic or Sadistic Violence, Profanity or Crude Humor, Mature or Suggestive Themes, Horror or Fear Themes, Medical or Treatment Information, Alcohol Tobacco or Drug Use or References, Simulated Gambling, Sexual Content or Nudity, Contests, Gambling.
 - Health or Wellness Topics: No.
 - In AdMob set the maximum ad content rating to General (or Parental Guidance) and block sensitive categories, so the ads match the 4+ rating.

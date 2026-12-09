@@ -145,7 +145,7 @@ EMAIL_TEXT = f'<span class="email">{html.escape(SUPPORT_EMAIL)}</span>'
 
 FAQ = [
     ("Is Shrinkly really free?",
-     "<p>Yes. There is no subscription, no in-app purchase, no paid version and no watermark. Ads from Google AdMob pay for the app: a banner on the Home screen, and one rewarded video that you choose to watch before you save or share.</p>"),
+     "<p>Yes. There is no subscription, no in-app purchase, no paid version and no watermark. A banner ad from Google AdMob on the Home screen pays for the app. It is the only ad, and saving and sharing never wait for an ad.</p>"),
     ("Are my videos uploaded anywhere?",
      "<p>No. Reading, compressing, previewing and saving all happen on your device. We never receive your videos, and nothing is sent to an online converter or an AI service.</p>"),
     ("Do I need an account?",
@@ -158,8 +158,8 @@ FAQ = [
      "<p>Videos that iOS plays, such as MP4, MOV and M4V, and many that it does not, such as MKV, AVI, WebM, WMV, FLV, MPEG and TS, which are read with the open-source FFmpeg library built into the app. The result is always saved as an MP4, in H.264 or HEVC. See the table on this page for the list.</p>"),
     ("Does it work with protected videos?",
      "<p>No. Videos protected by digital rights management (DRM), such as purchases and rentals from streaming or download stores, cannot be read by any app other than the one that sold them. Shrinkly shows a clear message when it meets one and does not try to bypass protection.</p>"),
-    ("Why am I asked to watch an ad?",
-     "<p>Before a save, share or export, the app offers one short video that you choose to watch. A batch of videos needs one ad. If you choose Not now, nothing is saved and you can try again any time. If no ad is available, for example when you are offline, the export goes ahead anyway. Compressing and previewing never need an ad.</p>"),
+    ("Where do ads appear?",
+     "<p>Only as a banner on the Home screen. Compressing, comparing, saving, sharing and exporting never show an ad and never wait for one.</p>"),
     ("Does it change my original video?",
      "<p>Never. Shrinkly always writes a new file and does not delete or edit the original.</p>"),
     ("Does it need photo library access?",
@@ -314,7 +314,7 @@ def build_index():
       <div class="section-body">
         <dl class="defs">
           <div><dt>By size, by quality, or by preset</dt><dd>Drag a slider or type a number of megabytes and see the estimate move. Or pick a quality level and let the size follow. Presets cover WhatsApp, Telegram, Discord, Email (25 MB), Instagram and Reels, TikTok, X, YouTube Shorts and Messages.</dd></div>
-          <div><dt>Batch compress, and watch the total grow</dt><dd>Add up to 20 videos and compress them in one queue, with progress and a cancel button. A counter keeps the running total of space you saved, such as &ldquo;You saved 3.4 GB&rdquo;.</dd></div>
+          <div><dt>Batch compress, and see the total grow</dt><dd>Add up to 20 videos and compress them in one queue, with progress and a cancel button. A counter keeps the running total of space you saved, such as &ldquo;You saved 3.4 GB&rdquo;.</dd></div>
           <div><dt>Compare before you save</dt><dd>See the original and the compressed video side by side, with both file sizes, so you can judge the quality yourself.</dd></div>
           <div><dt>H.264 for compatibility, HEVC for smaller files</dt><dd>H.264 plays almost everywhere. HEVC makes a smaller file at the same quality, and plays on recent phones, tablets and computers. You choose.</dd></div>
           <div><dt>Control the details</dt><dd>Lower the resolution, reduce 60 frames per second to 30 or 24, change or mute the audio, strip location and other metadata, and trim the clip, when a size target needs more than one lever.</dd></div>
@@ -367,20 +367,19 @@ def build_index():
     <div class="wrap">
       <h2 id="h-free">Free, and paid for by ads</h2>
       <div class="section-body">
-        <p>Shrinkly has no subscription and no in-app purchase. Ads from Google AdMob pay for it, and they appear in two places.</p>
+        <p>Shrinkly has no subscription and no in-app purchase. A banner ad from Google AdMob pays for it, and it appears in one place only.</p>
         <div class="split">
           <div>
-            <h3>Where you will see ads</h3>
+            <h3>Where you will see an ad</h3>
             <ul>
               <li>A banner on the Home screen. Never over the controls you use to compress.</li>
-              <li>One short rewarded video before you save or share. You choose whether to watch it, and a batch needs just one.</li>
             </ul>
           </div>
           <div>
-            <h3>When no ad is available</h3>
+            <h3>Where you will not</h3>
             <ul>
-              <li>The export goes ahead for free.</li>
-              <li>This happens, for example, when you are offline.</li>
+              <li>Compressing, comparing and Settings.</li>
+              <li>Saving, sharing and exporting. They run as soon as you tap.</li>
             </ul>
           </div>
         </div>
@@ -420,8 +419,8 @@ def build_support():
          "<p>If a file does not open, write to us with the file extension and, if you can, the program that made it. We cannot promise that every unusual file will open, but we want to know about the ones that do not.</p>"),
         ("Why does it say my video is protected?",
          "<p>Videos bought, rented or downloaded from streaming and download stores are protected by digital rights management (DRM). Only the store's own app can play them, and no other app can read them. Shrinkly cannot process these files, and it does not try to bypass the protection. Videos you recorded yourself, or files without protection, work normally.</p>"),
-        ("Why am I asked to watch an ad?",
-         "<p>Shrinkly is free, and ads pay for it. Before a save, share or export, the app offers one short video that you choose to watch. A batch of videos needs one ad. If you choose Not now, nothing is saved and you can try again any time. If no ad is available, for example when you are offline or your ad privacy choice does not allow ads, the export goes ahead without one. Compressing and previewing never need an ad.</p>"),
+        ("Where do ads appear?",
+         "<p>Shrinkly is free, and a banner ad pays for it. The banner appears only on the Home screen. Compressing, comparing, saving, sharing and exporting never show an ad and never wait for one.</p>"),
         ("Compressing is slow, or it stops",
          "<p>Long videos, 4K video and HEVC take more time, more memory and more battery, and a warm phone slows down to cool off. Keep Shrinkly open and the screen on until the job is finished, make sure your device has free storage of at least the size of the original, and try a lower resolution if a very large file keeps failing. You can cancel at any time and your original stays as it was.</p>"),
         ("Where did my compressed video go?",

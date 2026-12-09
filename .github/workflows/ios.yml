@@ -9,7 +9,7 @@ env:
   # Every screen the debug build can open directly with `-skScreen <name>` (see Sources/App/DebugScreens.swift).
   SCREENS: "home samples setup setup-presets processing result formats settings licences"
 
-  # The store captures (`-skScreen shot-<name>`, see Sources/App/StoreScreens.swift): real bundled photos and clips, real views.
+  # The store captures (`-skScreen <name>`, see Sources/App/DebugScreens.swift): real bundled clips, real views.
   # They are saved under exactly these names in the store-iphone and store-ipad artifacts.
   STORE_SHOTS: "home-filled setup-target setup-presets setup-advanced processing result compare batch formats settings"
 
@@ -56,11 +56,25 @@ jobs:
           BIN=$(find build/dd-release/Build/Products -maxdepth 3 -path "*Shrinkly.app/Shrinkly" | head -1)
           test -n "$BIN" || { echo "Release binary not found"; exit 1; }
           strings -a "$BIN" > build/release-strings.txt
-          grep -q "RewardedGate" build/release-strings.txt || { echo "strings output looks empty, cannot check for debug switches"; exit 1; }
+          grep -q "BannerAdView" build/release-strings.txt || { echo "strings output looks empty, cannot check for debug switches"; exit 1; }
           for SWITCH in skNoAds skScreen; do
             if grep -q "$SWITCH" build/release-strings.txt; then echo "$SWITCH debug switch found in Release"; exit 1; fi
           done
           echo "No debug launch switches in the Release binary"
+          # The only ad is the Home banner. No rewarded ad code or rewarded unit id may come back into the build.
+          # (The Google SDK's own classes are not checked: the SDK ships all its ad formats, used or not.)
+          for NAME in RewardedGate RewardedPolicy SKRewardedAdUnitID; do
+            if grep -q "$NAME" build/release-strings.txt; then echo "$NAME found in the Release binary"; exit 1; fi
+          done
+          PLIST="$(dirname "$BIN")/Info.plist"
+          if /usr/libexec/PlistBuddy -c "Print :SKRewardedAdUnitID" "$PLIST" >/dev/null 2>&1; then echo "SKRewardedAdUnitID found in Info.plist"; exit 1; fi
+          # Every AdMob id in Info.plist must be the app id or the banner unit id.
+          APP_ID="$(/usr/libexec/PlistBuddy -c "Print :GADApplicationIdentifier" "$PLIST")"
+          BANNER_ID="$(/usr/libexec/PlistBuddy -c "Print :SKBannerAdUnitID" "$PLIST")"
+          for ID in $(plutil -convert xml1 -o - "$PLIST" | grep -oE "ca-app-pub-[0-9]+[/~][0-9]+" | sort -u); do
+            if [ "$ID" != "$APP_ID" ] && [ "$ID" != "$BANNER_ID" ]; then echo "Unexpected AdMob id $ID in Info.plist"; exit 1; fi
+          done
+          echo "No rewarded ad code or unit id in the Release build"
       - name: Test log tail (always)
         if: always()
         run: grep -E "error:|Test Case|Executed|TEST " build/test.log | tail -n 120 || true

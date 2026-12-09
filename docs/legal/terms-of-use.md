@@ -7,7 +7,7 @@
 **App:** Video Compressor: Shrinkly ("Shrinkly", "the app")
 **Provider:** Ecom Swift LLC, 30 N Gould St #37906, Sheridan, WY 82801, United States ("we", "us")
 **Contact:** support@ecomswiftllc.com
-**Last updated:** November 19, 2026
+**Last updated:** December 9, 2026
 
 By downloading or using Shrinkly you agree to these terms. If you do not agree, do not use the app.
 
@@ -21,11 +21,7 @@ We give you a personal, non-exclusive, non-transferable, revocable licence to in
 
 ## 3. Free to use, paid by ads
 
-Shrinkly is free. There is no subscription and no in-app purchase, and results carry no watermark. The app is supported by advertising from Google AdMob:
-
-- a banner ad can appear on the Home screen;
-- before you save, share or export a result, the app offers one rewarded video ad that you choose to watch. A batch of videos counts as one export;
-- if no ad is available, the export goes ahead without one.
+Shrinkly is free. There is no subscription and no in-app purchase, and results carry no watermark. The app is supported by advertising from Google AdMob: a banner ad can appear on the Home screen. It is the only ad in the app, and saving, sharing and exporting never wait for an ad.
 
 Ads are provided by a third party. We do not control which ads are shown, and we are not responsible for the products, services or websites that ads promote. If you see an ad that seems inappropriate, write to support@ecomswiftllc.com. How ad data is handled is explained in the Privacy Policy.
 
@@ -47,7 +43,7 @@ Compression always trades size against quality. The size you ask for is a target
 
 ## 7. Acceptable use
 
-Do not misuse the app: do not attempt to interfere with ads or the ad reward process, tamper with the app or its storage to bypass the export step, use automated means to generate ad impressions or reward completions, or use the app in a way that breaks the law.
+Do not misuse the app: do not attempt to interfere with ads, tamper with the app or its storage, use automated means to generate ad impressions or clicks, or use the app in a way that breaks the law.
 
 ## 8. Third-party services and software
 

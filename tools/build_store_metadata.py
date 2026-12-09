@@ -18,6 +18,14 @@ REQUIRED_KEYWORDS = ["compress", "resize", "reduce", "mp4", "mkv", "convert"]
 # other compressor / editor brands that must not appear (WhatsApp, Telegram etc. are named only as preset targets)
 COMPETITORS = ["vidcompact", "video compress", "videoshrink", "handbrake", "clipchamp", "capcut", "inshot", "vsco",
                "panda", "compress videos", "video squeezer", "videoleap", "lightricks"]
+# Third-party services may be preset names inside the app, but never in the store copy (guideline 2.3.7).
+THIRD_PARTY = ["whatsapp", "telegram", "discord", "tiktok", "youtube", "instagram", "reels", "snapchat", "facebook"]
+# The only ad is the Home banner. Nothing in the copy may suggest another ad format or an ad step before an export.
+AD_WORDS = ["rewarded", "reward", "watch", "full-screen", "full screen", "interstitial", "video ad"]
+# Price words are not allowed in these fields (the description may say the app is free).
+PRICE_WORDS = ["free", "price", "sale", "discount", "cheap", "deal", "offer", "$"]
+PRICE_FIELDS = ["name", "subtitle", "keywords", "promo"]
+OTHER_PLATFORMS = ["android", "google play", "play store", "windows", "huawei"]
 STOP = {"a", "an", "the", "and", "or", "of", "to", "in", "on", "for", "with"}
 
 BASE = "https://ecomswiftllc.github.io/shrinkly/"
@@ -64,6 +72,21 @@ def main():
     for c in COMPETITORS:
         if re.search(rf"\b{re.escape(c)}\b", blob):
             errs.append(f"competitor brand named: {c}")
+    for c in THIRD_PARTY:
+        if re.search(rf"\b{re.escape(c)}\b", blob):
+            errs.append(f"third-party service named in the store copy: {c}")
+    if re.search(r"\bX\b", " ".join(t.values())):
+        errs.append("third-party service named in the store copy: X")
+    for w in AD_WORDS:
+        if re.search(rf"\b{re.escape(w)}", blob):
+            errs.append(f"ad wording other than the Home banner: {w}")
+    for k in PRICE_FIELDS:
+        for w in PRICE_WORDS:
+            if (w == "$" and "$" in t[k]) or (w != "$" and re.search(rf"\b{re.escape(w)}", t[k].lower())):
+                errs.append(f"{k}: price word '{w}'")
+    for w in OTHER_PLATFORMS:
+        if re.search(rf"\b{re.escape(w)}\b", blob):
+            errs.append(f"other platform named: {w}")
     if re.search(r"\bAI\b", " ".join(t.values())) or "artificial intelligence" in blob:
         errs.append("'AI' wording is not allowed (no model does the work)")
     for bad in ["best ", "#1", "number one", "award", "5-star", "five star", "guaranteed", "any video", "all formats", "every format"]:
@@ -96,7 +119,7 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | What's New (1.0) | see below | {n('whats-new')} |
 | Primary category | Photo & Video | |
 | Secondary category | Utilities | |
-| Price | Free, ads (AdMob banner on Home + opt-in rewarded ad before a save or share, when one is available) | |
+| Price | Free, ads (AdMob banner on the Home screen only; saving, sharing and exporting are never gated) | |
 | Bundle id | com.ecomswift.shrinkly | |
 | Team | N84NGN3KSH (Ecom Swift LLC) | |
 | Copyright | 2026 Ecom Swift LLC | |
@@ -109,9 +132,9 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 
 Fallback names if Apple says "{t['name']}" is taken: {'; '.join(f'"{x}" ({len(x)})' for x in FALLBACK_NAMES)}. Keep the keywords-first, brand-last pattern. (The SPEC's first candidate "Video Compressor & Resizer: Shrinkly" is 36 characters and does not fit the 30 limit.)
 
-Subtitle: "{t['subtitle']}" uses only words that are not in the name (Reduce-style words, MB, WhatsApp, Email), so every word adds a search term. Alternatives that also fit 30: "Reduce MB for WhatsApp, Email" (29), "Shrink Size for WhatsApp, Mail" (30), "Resize Clips for Email & Chat" (29).
+Subtitle: "{t['subtitle']}" uses only words that are not in the name or the keywords (Shrink, MB, Email, Chat), so every word adds a search term. Alternative that also fits 30: "Resize Clips for Email & Chat" (29).
 
-Keyword field rules, checked by code: no word repeated from the name or subtitle, no spaces after commas, no repeated stem, no other app's brand, includes compress, resize, reduce, mp4, mkv and convert. Third-party service names (Telegram, Discord, TikTok and so on) are deliberately NOT in the keyword field, only WhatsApp and Email are in the subtitle at the owner's request. Apple can reject another company's trademark used as a keyword (guideline 2.3.7); if the subtitle is flagged, use "Reduce MB, Send by Email" style copy without WhatsApp.
+Keyword field rules, checked by code: no word repeated from the name or subtitle, no spaces after commas, no repeated stem, no other app's brand, includes compress, resize, reduce, mp4, mkv and convert. Third-party service names (WhatsApp, Telegram, Discord, TikTok and so on) are not used anywhere in the store copy or the screenshot captions (guideline 2.3.7); inside the app they are only preset names. No price words in the name, subtitle, keywords or promotional text, and no other mobile platform is named. The script checks all of this.
 
 ## Promotional text ({n('promo')})
 
@@ -121,13 +144,13 @@ Keyword field rules, checked by code: no word repeated from the name or subtitle
 
 ## Description ({n('description')})
 
-Honest wording: no star or review claims, no competitor app names, no "AI", no claim that every file or protected video works, and the ad model stated plainly. WhatsApp, Telegram, Discord, TikTok and so on appear only as names of presets and the description says that limits change.
+Honest wording: no star or review claims, no competitor app names, no third-party service names, no "AI", no claim that every file or protected video works, and the ad model stated plainly: one banner on the Home screen, nothing before a save or share. The presets are described generically and the description says that limits change.
 
 ```
 {t['description']}
 ```
 
-Facts behind the wording (re-verify against the shipped build before every submission and edit the copy if a feature was cut): target size by slider and MB field with live estimate, quality mode, ten presets (WhatsApp, Telegram, Discord, Email 25 MB, Instagram/Reels, TikTok, X, YouTube Shorts, Messages, Smallest), batch queue with a "You saved" total, before/after size and side-by-side compare, H.264 or HEVC, resolution, fps, audio, metadata strip, trim, FFmpeg reading of MKV/AVI/WebM/WMV/FLV/MPEG/TS, never overwrites the original, four built-in sample clips offered in a chooser (`Sources/Resources/Samples`), banner on Home and one opt-in rewarded ad per export when one is loaded (batch = one ad, 2-minute cover). If trim, the sample chooser or any preset is not in the build, remove it from the description and review notes.
+Facts behind the wording (re-verify against the shipped build before every submission and edit the copy if a feature was cut): target size by slider and MB field with live estimate, quality mode, ten presets (chat apps, social video, Email 25 MB, Messages, Smallest; see Sources/Model/Presets.swift), batch queue with a "You saved" total, before/after size and side-by-side compare, H.264 or HEVC, resolution, fps, audio, metadata strip, trim, FFmpeg reading of MKV/AVI/WebM/WMV/FLV/MPEG/TS, never overwrites the original, four built-in sample clips offered in a chooser (`Sources/Resources/Samples`), a banner on the Home screen as the only ad, with saving, sharing and exporting never gated. If trim, the sample chooser or any preset is not in the build, remove it from the description and review notes.
 
 ## What's New, version 1.0 ({n('whats-new')})
 
@@ -149,7 +172,7 @@ Expected result: 4+.
 
 - In-app controls: Parental Controls No. Age Assurance No.
 - Unrestricted Web Access: No. (The app does not embed a browser. Ads can open a website in Apple's system browser sheet, which is normal for ad SDKs.)
-- User-Generated Content: No. Messaging and Chat: No. Advertising: Yes (Google AdMob, banner and rewarded video).
+- User-Generated Content: No. Messaging and Chat: No. Advertising: Yes (Google AdMob, one banner on the Home screen).
 - Content descriptors, all None: Cartoon or Fantasy Violence, Realistic Violence, Prolonged Graphic or Sadistic Violence, Profanity or Crude Humor, Mature or Suggestive Themes, Horror or Fear Themes, Medical or Treatment Information, Alcohol Tobacco or Drug Use or References, Simulated Gambling, Sexual Content or Nudity, Contests, Gambling.
 - Health or Wellness Topics: No.
 - In AdMob set the maximum ad content rating to General (or Parental Guidance) and block sensitive categories, so the ads match the 4+ rating.

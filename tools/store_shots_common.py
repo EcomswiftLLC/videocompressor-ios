@@ -31,12 +31,12 @@ CHAMPAGNE = (230, 201, 139)
 SLIDES = [
     ("home-filled", ["Make big videos", "small."], "Pick a clip, pick a size. No account needed."),
     ("setup-target", ["Pick the exact", "size."], "Drag to a size in MB and Shrinkly aims for it."),
-    ("setup-presets", ["A preset for", "every app."], "WhatsApp, Telegram, Discord, Email, Reels, TikTok, X and more."),
+    ("setup-presets", ["A preset for", "every app."], "Chat apps, email, social video and more."),
     ("setup-advanced", ["Every detail,", "your call."], "Resolution, frame rate, H.264 or HEVC, audio and metadata."),
     ("processing", ["Made on your", "device."], "Videos are compressed on this device and never uploaded."),
     ("result", ["See exactly what", "you saved."], "Original size, new size and the percentage, side by side."),
     ("compare", ["Check quality", "before you save."], "Slide between the original and the compressed video."),
-    ("batch", ["Shrink a whole", "batch at once."], "Queue many videos and watch your saved total grow."),
+    ("batch", ["Shrink a whole", "batch at once."], "Queue many videos and see your saved total grow."),
     ("formats", ["Opens MKV, AVI,", "WebM and more."], "Most video files, saved as an MP4 that plays everywhere."),
     ("settings", ["Private by design,", "no sign-up."], "No account to make. DRM-protected videos cannot be processed."),
 ]

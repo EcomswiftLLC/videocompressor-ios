@@ -143,7 +143,6 @@ final class AppModel: ObservableObject {
             self.isRunning = false
             UIApplication.shared.isIdleTimerDisabled = false
             self.endBackground()
-            RewardedGate.shared.preloadIfPossible()
         }
     }
 

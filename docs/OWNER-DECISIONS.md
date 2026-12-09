@@ -1,7 +1,7 @@
 # Owner decisions for Shrinkly (read before changing monetisation, design or store copy)
 
 **2026-11-19, from the owner's brief: Shrinkly stays FREE. No in-app purchases, no subscription, no StoreKit, no watermark.**
-Each export (save, share, export) is paid for with one opt-in AdMob rewarded ad; a batch is one ad. **If no ad is ready, or consent is pending, the export is simply free.** A banner appears on Home only. Do not add purchases, export packs or Premium without asking the owner.
+**2026-12-09, owner decision after App Review guideline 5.6: the only ad is an AdMob banner on the Home screen.** Saving, sharing and exporting run at once and are never gated by an ad. Do not add another ad format, purchases, export packs or Premium without asking the owner.
 
 Other standing owner orders that apply here:
 
@@ -18,7 +18,7 @@ Other standing owner orders that apply here:
 1. After the app exists in App Store Connect: link the App Store listing in AdMob (status "Requires review", limited ad serving until then). AdMob app id `ca-app-pub-8621573128492952~1694462176`, see `docs/store/admob.md`.
 2. App Store Connect forms that need the owner's personal data (review contact phone, trader status) and the App Privacy answers in `docs/store/app-privacy.md`.
 3. **Lawyer review of the drafts**: privacy policy, terms of use and the open-source licences page (`docs/legal/privacy-policy.md`, `terms-of-use.md`, `open-source-licenses.md`). The pages on https://ecomswiftllc.github.io/shrinkly/ are published from these drafts with the draft banner stripped, so they are live and unreviewed. Points that most need a lawyer: the LGPL 2.1 notice, written source offer and "relink on request" statement for FFmpeg and LAME (dynamic framework on iOS), the DRM clause in the terms, the "delete original" wording, the limitation of liability and the governing-law clause, and patent wording for H.264/HEVC/AAC/MP3.
-4. Confirm the privacy and terms text against the final build: the Photos permission wording (add-only plus picker), that Files import and Share are as described, that there is no camera or microphone use, the ad flow (one rewarded ad per export, batch = one, free when no ad), the temporary-file clean-up claim, and the Settings > Open-source licences screen.
+4. Confirm the privacy and terms text against the final build: the Photos permission wording (add-only plus picker), that Files import and Share are as described, that there is no camera or microphone use, the ad model (one banner on the Home screen, nothing before a save or share), the temporary-file clean-up claim, and the Settings > Open-source licences screen.
 5. Encryption export compliance: FFmpeg contains crypto code (AES, TLS for network inputs). The app opens local files only. Decide the `ITSAppUsesNonExemptEncryption` answer with the main session or a lawyer.
 6. Re-run the store shot tools when the CI captures of the final build exist, and publish the new `website/shrinkly/assets/shots` if wanted (`python website/make_site_assets.py && python website/build_site.py`, then copy to the user-site repo).
 7. The sample clip "Night Intersection" shows a few tiny, distant pedestrians at night (no faces). Replace it if you want zero risk.

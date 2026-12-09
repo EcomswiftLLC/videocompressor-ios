@@ -107,13 +107,23 @@ final class FirstRunUITests: XCTestCase {
         XCTAssertTrue(app.buttons["saveToPhotos"].exists, "Result has no Save to Photos button")
         XCTAssertTrue(app.buttons["share"].exists, "Result has no Share button")
         XCTAssertTrue(app.buttons["saveToFiles"].exists, "Result has no Save to Files button")
-        // The ad disclosure is on screen even though no ad can load in this run.
-        XCTAssertTrue(app.staticTexts["adDisclosure"].exists, "Result does not disclose the ad")
 
         let shot = XCTAttachment(image: XCUIScreen.main.screenshot().image)
         shot.name = "result"
         shot.lifetime = .keepAlways
         add(shot)
+
+        // Saving runs straight away: the only thing between the tap and the saved video is Apple's Photos permission.
+        app.buttons["saveToPhotos"].tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for label in ["Allow", "OK", "Allow Access"] {
+            let button = springboard.alerts.buttons[label]
+            if button.waitForExistence(timeout: label == "Allow" ? 10 : 2) { button.tap(); break }
+        }
+        let savedBanner = NSPredicate(format: "identifier == 'banner' AND label CONTAINS 'Saved to Photos'")
+        let confirmation = app.descendants(matching: .any).matching(savedBanner).firstMatch
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 60), "Save to Photos did not finish with its confirmation")
+        XCTAssertFalse(app.alerts.firstMatch.exists, "An alert appeared between the tap and the save")
     }
 
     func testSettingsOpensAndCloses() {

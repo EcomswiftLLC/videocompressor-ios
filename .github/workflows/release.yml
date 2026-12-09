@@ -47,26 +47,30 @@ jobs:
       - name: Validate privacy manifests (ITMS-91064)
         run: |
           # App Store Connect rejects any manifest with NSPrivacyTracking=true and no NSPrivacyTrackingDomains.
-          # We declare no tracking domains (iOS would block them for people who deny ATT), so every manifest must be false/absent.
+          # This step only reads the manifests. It never edits a file: a bad manifest fails the build instead.
           PB=/usr/libexec/PlistBuddy
           SKP=build/Shrinkly.xcarchive/Products/Applications/Shrinkly.app
-          find "$SKP" -name PrivacyInfo.xcprivacy | while read -r f; do
+          test -f "$SKP/PrivacyInfo.xcprivacy" || { echo "The app's own PrivacyInfo.xcprivacy is missing from the archive"; exit 1; }
+          BAD=0
+          while read -r f; do
             tracking=$($PB -c "Print :NSPrivacyTracking" "$f" 2>/dev/null || echo missing)
+            # An empty array prints two lines ("Array {" and "}"); a missing key prints nothing.
             domains=$($PB -c "Print :NSPrivacyTrackingDomains" "$f" 2>/dev/null | grep -c . || true)
             echo "$f: NSPrivacyTracking=$tracking domains-lines=$domains"
             if [ "$tracking" = "true" ] && [ "$domains" -le 2 ]; then
-              $PB -c "Set :NSPrivacyTracking false" "$f"
-              echo "  -> set NSPrivacyTracking false (no tracking domains declared)"
+              echo "  -> NSPrivacyTracking is true but no tracking domains are declared"
+              BAD=1
             fi
-          done
+          done < <(find "$SKP" -name PrivacyInfo.xcprivacy)
+          if [ "$BAD" -ne 0 ]; then echo "A privacy manifest would be rejected by App Store Connect (ITMS-91064)"; exit 1; fi
 
       - name: Check production ad ids in the archive
         run: |
           SKP=build/Shrinkly.xcarchive/Products/Applications/Shrinkly.app
           /usr/libexec/PlistBuddy -c "Print :GADApplicationIdentifier" "$SKP/Info.plist"
           /usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$SKP/Info.plist"
-          # The app id and both unit ids must be real: not Google's test id (3940256099942544) and not an unresolved $(...) setting.
-          for KEY in GADApplicationIdentifier SKBannerAdUnitID SKRewardedAdUnitID; do
+          # The app id and the banner unit id must be real: not Google's test id (3940256099942544) and not an unresolved $(...) setting.
+          for KEY in GADApplicationIdentifier SKBannerAdUnitID; do
             VALUE="$(/usr/libexec/PlistBuddy -c "Print :$KEY" "$SKP/Info.plist")"
             echo "$KEY = $VALUE"
             if [ -z "$VALUE" ]; then
@@ -77,13 +81,23 @@ jobs:
               '$('*) echo "$KEY was not filled in (still $VALUE)" && exit 1 ;;
             esac
           done
+          # The only ad is the Home banner: no rewarded unit id may be in the shipped Info.plist, and every AdMob id
+          # in it must be the app id or the banner unit id.
+          if /usr/libexec/PlistBuddy -c "Print :SKRewardedAdUnitID" "$SKP/Info.plist" >/dev/null 2>&1; then
+            echo "SKRewardedAdUnitID found in the archive's Info.plist" && exit 1
+          fi
+          APP_ID="$(/usr/libexec/PlistBuddy -c "Print :GADApplicationIdentifier" "$SKP/Info.plist")"
+          BANNER_ID="$(/usr/libexec/PlistBuddy -c "Print :SKBannerAdUnitID" "$SKP/Info.plist")"
+          for ID in $(plutil -convert xml1 -o - "$SKP/Info.plist" | grep -oE "ca-app-pub-[0-9]+[/~][0-9]+" | sort -u); do
+            if [ "$ID" != "$APP_ID" ] && [ "$ID" != "$BANNER_ID" ]; then echo "Unexpected AdMob id $ID in Info.plist" && exit 1; fi
+          done
 
       - name: Check the ad code is in the Release binary
         run: |
-          # The rewarded gate and the Home banner must be compiled into the shipped binary, not stripped or behind DEBUG.
+          # The Home banner and the consent code must be compiled into the shipped binary, not stripped or behind DEBUG.
           SKP=build/Shrinkly.xcarchive/Products/Applications/Shrinkly.app
           BIN="$SKP/Shrinkly"
-          for NAME in RewardedGate BannerAdView AdsManager GADBannerView GADRewardedAd; do
+          for NAME in BannerAdView AdsManager GADBannerView; do
             COUNT=$(strings -a "$BIN" | grep -c "$NAME" || true)
             echo "$NAME: $COUNT mentions"
             if [ "$COUNT" -lt 1 ]; then echo "$NAME is missing from the Release binary" && exit 1; fi
@@ -93,9 +107,14 @@ jobs:
           # called skScreen, which put that word into the Release symbols; it is skBackground now.)
           # The strings go to a file first: a grep -q on a pipe could end the pipe early and hide a match under pipefail.
           strings -a "$BIN" > "$RUNNER_TEMP/release-strings.txt"
-          if ! grep -q "RewardedGate" "$RUNNER_TEMP/release-strings.txt"; then echo "strings output looks empty, cannot check for debug switches" && exit 1; fi
+          if ! grep -q "BannerAdView" "$RUNNER_TEMP/release-strings.txt"; then echo "strings output looks empty, cannot check for debug switches" && exit 1; fi
           for SWITCH in skNoAds skScreen; do
             if grep -q "$SWITCH" "$RUNNER_TEMP/release-strings.txt"; then echo "$SWITCH debug switch found in Release" && exit 1; fi
+          done
+          # The only ad is the Home banner. No rewarded ad code or rewarded unit id may be in the shipped binary.
+          # (The Google SDK's own classes are not checked: the SDK ships all its ad formats, used or not.)
+          for NAME in RewardedGate RewardedPolicy SKRewardedAdUnitID; do
+            if grep -q "$NAME" "$RUNNER_TEMP/release-strings.txt"; then echo "$NAME found in the Release binary" && exit 1; fi
           done
 
       - name: Create distribution certificate and profile (short-lived)

@@ -44,9 +44,6 @@ struct RootView: View {
         }
         .skBackground()
         .task { await startAdsWhenReady() }
-        .onChangeCompat(of: ads.adsReady) { _, ready in
-            if ready { RewardedGate.shared.preloadIfPossible() }
-        }
     }
 
     private func startAdsWhenReady() async {

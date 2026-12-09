@@ -254,7 +254,7 @@ struct HomeView: View {
                     }
                 }
             }
-            Text("Shrinkly is free and shows ads. \(AdDisclosure.export)")
+            Text("Shrinkly is free and shows a banner ad on this screen.")
                 .font(SK.Font.caption).foregroundStyle(SK.Palette.mist)
                 .fixedSize(horizontal: false, vertical: true)
         }

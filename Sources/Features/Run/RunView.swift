@@ -53,7 +53,6 @@ struct RunView: View {
         .sheet(item: $compareJob) { job in CompareView(job: job) }
         .sheet(isPresented: $showShare) {
             ShareSheet(items: shareItems) { completed in
-                RewardedGate.shared.exportEnded()
                 if completed { showShare = false; succeeded() }
             }
             .ignoresSafeArea()
@@ -61,7 +60,6 @@ struct RunView: View {
         .sheet(isPresented: $showFiles) {
             FilesExporter(urls: model.results.map(\.outputURL)) { saved in
                 showFiles = false
-                RewardedGate.shared.exportEnded()
                 if saved { succeeded() }
             }
             .ignoresSafeArea()
@@ -219,11 +217,6 @@ struct RunView: View {
                     .buttonStyle(.skSecondaryWide)
                     .accessibilityIdentifier("saveToFiles")
                 }
-                Text(AdDisclosure.export)
-                    .font(SK.Font.caption).foregroundStyle(SK.Palette.mist)
-                    .frame(maxWidth: .infinity, alignment: .center).multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("adDisclosure")
             }
             Button { if model.results.isEmpty || exported { model.finish() } else { confirmDiscard = true } } label: {
                 Text("Compress more videos").frame(maxWidth: .infinity)
@@ -233,35 +226,32 @@ struct RunView: View {
         }
     }
 
-    // MARK: export (each one goes through the rewarded gate)
+    // MARK: export (runs straight away)
 
     private func exportToPhotos() {
-        RewardedGate.shared.requestExport {
-            Task {
-                working = true
-                defer { working = false; RewardedGate.shared.exportEnded() }
-                do {
-                    for r in model.results { try await PhotoSaver.save(r.outputURL) }
-                    exported = true
-                    banner = Banner(text: model.results.count > 1 ? "Saved \(model.results.count) videos to Photos." : "Saved to Photos.", isError: false)
-                    succeeded()
-                } catch {
-                    banner = Banner(text: error.localizedDescription, isError: true)
-                }
+        Task {
+            working = true
+            defer { working = false }
+            do {
+                for r in model.results { try await PhotoSaver.save(r.outputURL) }
+                exported = true
+                banner = Banner(text: model.results.count > 1 ? "Saved \(model.results.count) videos to Photos." : "Saved to Photos.", isError: false)
+                succeeded()
+            } catch {
+                banner = Banner(text: error.localizedDescription, isError: true)
             }
         }
     }
 
     private func exportShare() {
-        RewardedGate.shared.requestExport {
-            shareItems = model.results.map(\.outputURL)
-            exported = true
-            showShare = true
-        }
+        shareItems = model.results.map(\.outputURL)
+        exported = true
+        showShare = true
     }
 
     private func exportFiles() {
-        RewardedGate.shared.requestExport { exported = true; showFiles = true }
+        exported = true
+        showFiles = true
     }
 
     /// A save or share finished: Apple's review prompt may follow, under `ReviewPolicy`.

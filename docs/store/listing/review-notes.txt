@@ -5,7 +5,7 @@ MAIN FLOW
 2. Compress screen: ten presets under "Where is it going?", or a "Target size" (slider or typed MB) or "Quality" level. The estimate updates live. With several videos, each has a remove button.
 3. Open "Advanced": resolution, frame rate, H.264 or HEVC, sound (keep, smaller, mute), remove location and metadata. Trim appears only for a single clip longer than 2 seconds.
 4. Tap Compress. Progress, time left and Cancel are shown.
-5. Result: Save to Photos, Share, Save to Files. "Compare" on a finished video opens a before/after view: drag the divider, move the frame slider, or tap "Play compressed video". Output is always MP4.
+5. Result: Save to Photos, Share, Save to Files. Each one runs as soon as it is tapped. "Compare" on a finished video opens a before/after view: drag the divider, move the frame slider, or tap "Play compressed video". Output is always MP4.
 
 OTHER
 - Drag and drop (iPad): drop video files onto Home from Files, Photos or another window.
@@ -19,13 +19,13 @@ ONLY WITH CERTAIN CONTENT OR DEVICES
 - MKV, AVI, WebM, WMV, FLV, MPEG, TS and similar files are read with the built-in FFmpeg libraries. DRM-protected video cannot be processed and a message says so.
 
 ADS
-Free, with Google AdMob. A banner appears at the bottom of Home once one has loaded. When you tap Save, Share or Save to Files and a rewarded ad has loaded, an alert offers it: "Watch ad" or "Not now". Watching to the end runs the action; "Not now" does nothing. If the ad is closed early, an alert says so, and a quick retry waits up to 6 seconds for the next ad. A watched ad covers further saves and shares for 2 minutes; a batch is one ad. If no ad is available (offline, no fill, consent pending), the action runs at once with no alert, so you may not see an ad during review. The result screen, Home's "How it works" and Settings say an ad may be asked for.
+Free, with Google AdMob. The only ad in the app is a banner at the bottom of the Home screen, shown once one has loaded. No other screen shows an ad. Saving, sharing and exporting are never gated: Save to Photos, Share and Save to Files run at once, every time, for one video or a batch, with no ad, wait or alert before them. Home's "How it works" and Settings say that the Home banner is the only ad.
 
 CONSENT AND TRACKING
 There is no welcome screen. Shortly after Home appears, Google's consent form is shown only where required, then Apple's tracking prompt if ads are allowed. The app works the same either way.
 
 RATING PROMPT
-Apple's standard prompt only, never from a button. It can be requested after a successful save or share, from the third one on, if the app was installed 2 days ago or opened 3 times, not within 60 seconds of an ad, once per version and at least 120 days apart. Apple decides whether it appears.
+Apple's standard prompt only, never from a button. It can be requested after a successful save or share, from the third one on, if the app was installed 2 days ago or opened 3 times, once per version and at least 120 days apart. Apple decides whether it appears.
 
 PERMISSIONS
 Add-only Photos access (to save results) and Tracking. Videos are chosen with the system picker. No camera, microphone or location access. Videos are never uploaded.

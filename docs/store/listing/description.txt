@@ -1,10 +1,10 @@
-Make big videos small. Shrinkly shrinks a video to the size you choose, in MB, or by quality, so it fits WhatsApp, an email or a text. It is free, there is no account, and your videos are never uploaded.
+Make big videos small. Shrinkly shrinks a video to the size you choose, in MB, or by quality, so it fits a chat app, an email or a text. It is free, there is no account, and your videos are never uploaded.
 
 SHRINK TO A SIZE
 - Set a target in MB with a slider or by typing it, and see a live estimate before you start
 - Or choose a quality level and let the size follow
 - Shrinkly aims for your target. If a clip cannot reach it without turning to blocks, the app tells you and suggests what to change
-- Presets for WhatsApp, Telegram, Discord, Email (25 MB), Instagram and Reels, TikTok, X, YouTube Shorts and Messages. Services change their limits, so check the preset's target against the app you are sending to
+- Ten ready presets for popular chat apps, social video, email (25 MB), text messages and the smallest possible file. Services change their limits, so check the preset's target against the app you are sending to
 
 BATCH AND "YOU SAVED"
 - Add many videos and compress them in one queue, with progress, time left and a cancel button
@@ -28,7 +28,7 @@ PRIVATE BY DESIGN
 Everything happens on your iPhone or iPad. Your videos are not uploaded, there is no cloud queue and there is no account. You choose videos with the iOS photo picker, so Shrinkly sees only the ones you pick, and saving to your library needs add-only access.
 
 FREE, WITH ADS
-Shrinkly is free. Ads from Google AdMob pay for it: a banner on the Home screen and, before you save or share, one short video that you choose to watch. A batch needs one ad, and a watched ad also covers further saves and shares for 2 minutes. If no ad is available, your export goes ahead. If you allow tracking when iOS asks, the ads may use your advertising identifier. The app works the same either way.
+Shrinkly is free. A banner ad from Google AdMob on the Home screen pays for it, and it is the only ad in the app. Saving, sharing and exporting never wait for an ad. If you allow tracking when iOS asks, the ads may use your advertising identifier. The app works the same either way.
 
 Try it with any of the four built-in sample clips, no video of your own needed. Shrinkly uses FFmpeg under the LGPL, see Settings > Open-source licences.
 

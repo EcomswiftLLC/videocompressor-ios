@@ -1,10 +1,5 @@
 import SwiftUI
 
-enum AdDisclosure {
-    /// Shown beside every button that goes through the rewarded gate, and in Settings.
-    static let export = "Saving or sharing may ask you to watch a short ad first, when one is available."
-}
-
 enum AppLinks {
     static let writeReview = URL(string: "https://apps.apple.com/app/id6836742081?action=write-review")!
     static let privacy = URL(string: "https://ecomswiftllc.github.io/shrinkly/privacy/")!
@@ -56,7 +51,7 @@ struct SettingsView: View {
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("licencesRow")
                     }
-                    Text("Shrinkly is free and shows ads. \(AdDisclosure.export)")
+                    Text("Shrinkly is free. Its only ad is a banner on the Home screen.")
                         .font(SK.Font.caption).foregroundStyle(SK.Palette.mist)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("adDisclosure")
