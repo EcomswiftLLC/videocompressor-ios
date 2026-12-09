@@ -47,7 +47,7 @@ struct SetupView: View {
         }
         .scrollIndicators(.hidden)
         .scrollDismissesKeyboard(.interactively)
-        .skScreen()
+        .skBackground()
         .navigationTitle("Compress")
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) { bottomBar }

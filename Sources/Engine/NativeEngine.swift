@@ -25,7 +25,7 @@ final class NativeSession: @unchecked Sendable {
     private let progress: @Sendable (ProgressUpdate) -> Void
     private let lock = NSLock()
     private var cancelledFlag = false
-    private var pumps: [TrackPump] = []
+    private let pumps = PumpSet()
     private var lastReported: Double = -1
 
     init(job: TranscodeJob, progress: @escaping @Sendable (ProgressUpdate) -> Void) {
@@ -40,14 +40,7 @@ final class NativeSession: @unchecked Sendable {
         lock.lock()
         cancelledFlag = true
         lock.unlock()
-        stopPumps()
-    }
-
-    private func stopPumps() {
-        lock.lock()
-        let running = pumps
-        lock.unlock()
-        running.forEach { $0.stop() }
+        pumps.stopAll()
     }
 
     private var isCancelled: Bool {
@@ -232,21 +225,28 @@ final class NativeSession: @unchecked Sendable {
         // MARK: pump samples
         await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
             let group = DispatchGroup()
-            var started = [pump(input: vIn, output: vOut, writer: writer, label: "shrinkly.video", group: group, isVideo: true, start: startSeconds, span: span)]
+            // Each pump joins the set as soon as it exists. A stop that came earlier (a cancel, or a writer failure seen
+            // by the first pump while the second was still being set up) is applied to it on arrival.
+            pumps.add(pump(input: vIn, output: vOut, writer: writer, label: "shrinkly.video", group: group, isVideo: true, start: startSeconds, span: span))
             if let aIn, let audioOut {
-                started.append(pump(input: aIn, output: audioOut, writer: writer, label: "shrinkly.audio", group: group, isVideo: false, start: startSeconds, span: span))
+                pumps.add(pump(input: aIn, output: audioOut, writer: writer, label: "shrinkly.audio", group: group, isVideo: false, start: startSeconds, span: span))
             }
-            lock.lock()
-            pumps = started
-            let cancelledMeanwhile = cancelledFlag
-            lock.unlock()
-            // A cancel that arrived before the pumps were listed did not reach them.
-            if cancelledMeanwhile { stopPumps() }
-            group.notify(queue: .global(qos: .userInitiated)) { cont.resume() }
+            // A writer that fails while neither pump is appending (a full disk, say) never calls a waiting pump again,
+            // so nothing else would notice. Looking at the writer and reader a few times a second is cheap.
+            let running = pumps
+            let watchdog = DispatchSource.makeTimerSource(queue: .global(qos: .userInitiated))
+            watchdog.schedule(deadline: .now() + 0.25, repeating: 0.25)
+            watchdog.setEventHandler {
+                if writer.status == .failed || writer.status == .cancelled || reader.status == .failed { running.stopAll() }
+            }
+            watchdog.resume()
+            // The group is left exactly once per pump, so this runs once and the continuation is resumed once.
+            group.notify(queue: .global(qos: .userInitiated)) {
+                watchdog.cancel()
+                cont.resume()
+            }
         }
-        lock.lock()
-        pumps = []
-        lock.unlock()
+        pumps.clear()
 
         if isCancelled {
             writer.cancelWriting()
@@ -259,6 +259,9 @@ final class NativeSession: @unchecked Sendable {
         }
         if writer.status == .failed {
             throw TranscodeError.map(writer.error ?? TranscodeError.failed("Writing failed."))
+        }
+        guard writer.status == .writing else {
+            throw TranscodeError.map(writer.error ?? TranscodeError.failed("Writing did not finish."))
         }
         await writer.finishWriting()
         // A cancel that landed while the file was being closed still counts; the caller removes the file.
@@ -290,7 +293,7 @@ final class NativeSession: @unchecked Sendable {
             }
             if input.append(sample) { return true }
             // The writer failed: the other track would wait for it for ever.
-            self.stopPumps()
+            self.pumps.stopAll()
             return false
         }
         return pump
@@ -315,9 +318,45 @@ final class NativeSession: @unchecked Sendable {
     }
 }
 
+/// Something a `PumpSet` can stop. `stop()` must be safe to call any number of times, from any thread.
+protocol Stoppable: AnyObject {
+    func stop()
+}
+
+/// The running pumps, with a latch: once `stopAll()` has been called, a pump added later is stopped as it arrives.
+/// Without the latch, a stop that came while the second pump was still being set up found an empty list and the second
+/// pump waited for ever.
+final class PumpSet: @unchecked Sendable {
+    private let lock = NSLock()
+    private var items: [Stoppable] = []
+    private var stopped = false
+
+    func add(_ item: Stoppable) {
+        lock.lock()
+        let late = stopped
+        if !late { items.append(item) }
+        lock.unlock()
+        if late { item.stop() }
+    }
+
+    func stopAll() {
+        lock.lock()
+        stopped = true
+        let running = items
+        lock.unlock()
+        running.forEach { $0.stop() }
+    }
+
+    func clear() {
+        lock.lock()
+        items = []
+        lock.unlock()
+    }
+}
+
 /// One track's reader-to-writer loop. The writer input is only fed and finished on this pump's own serial queue, and the
 /// pump leaves the group exactly once, whether it ran out of samples, failed or was stopped.
-private final class TrackPump: @unchecked Sendable {
+private final class TrackPump: @unchecked Sendable, Stoppable {
     private let input: AVAssetWriterInput
     private let writer: AVAssetWriter
     private let queue: DispatchQueue

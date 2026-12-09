@@ -36,7 +36,7 @@ struct HomeView: View {
                 .frame(maxWidth: .infinity)
                 .background(SK.Palette.ink.opacity(0.0))
             }
-            .skScreen()
+            .skBackground()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {

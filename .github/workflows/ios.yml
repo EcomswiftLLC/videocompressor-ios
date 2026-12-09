@@ -51,6 +51,16 @@ jobs:
           set -o pipefail
           xcodebuild build -project Shrinkly.xcodeproj -scheme Shrinkly -configuration Release -destination "generic/platform=iOS Simulator" -derivedDataPath build/dd-release ARCHS=arm64 CODE_SIGNING_ALLOWED=NO > build/release-build.log 2>&1 || { grep -E "error:" build/release-build.log | sort -u | head -80; tail -n 30 build/release-build.log; exit 1; }
           grep -E "BUILD" build/release-build.log | tail -n 3
+          # The debug launch switches (-skScreen, -skNoAds) must not exist in the Release binary. Same check as release.yml,
+          # run here on every build so a leak shows up before a release. Symbols are not stripped in this build, so it is stricter.
+          BIN=$(find build/dd-release/Build/Products -maxdepth 2 -path "*Shrinkly.app/Shrinkly" | head -1)
+          test -n "$BIN" || { echo "Release binary not found"; exit 1; }
+          strings -a "$BIN" > build/release-strings.txt
+          grep -q "RewardedGate" build/release-strings.txt || { echo "strings output looks empty, cannot check for debug switches"; exit 1; }
+          for SWITCH in skNoAds skScreen; do
+            if grep -q "$SWITCH" build/release-strings.txt; then echo "$SWITCH debug switch found in Release"; exit 1; fi
+          done
+          echo "No debug launch switches in the Release binary"
       - name: Test log tail (always)
         if: always()
         run: grep -E "error:|Test Case|Executed|TEST " build/test.log | tail -n 120 || true

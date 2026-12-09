@@ -90,7 +90,7 @@ extension UIColor {
 
 extension View {
     /// Full-screen background in the app's base colour.
-    func skScreen() -> some View {
+    func skBackground() -> some View {
         background(SK.Palette.ink.ignoresSafeArea())
     }
 

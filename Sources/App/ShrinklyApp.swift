@@ -42,7 +42,7 @@ struct RootView: View {
             HomeView()
             #endif
         }
-        .skScreen()
+        .skBackground()
         .task { await startAdsWhenReady() }
         .onChangeCompat(of: ads.adsReady) { _, ready in
             if ready { RewardedGate.shared.preloadIfPossible() }

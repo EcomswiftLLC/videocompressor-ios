@@ -88,9 +88,15 @@ jobs:
             echo "$NAME: $COUNT mentions"
             if [ "$COUNT" -lt 1 ]; then echo "$NAME is missing from the Release binary" && exit 1; fi
           done
-          # Debug-only launch switches must not be reachable in Release.
-          if strings -a "$BIN" | grep -q "skNoAds"; then echo "skNoAds debug switch found in Release" && exit 1; fi
-          if strings -a "$BIN" | grep -q "skScreen"; then echo "skScreen debug switch found in Release" && exit 1; fi
+          # Debug-only launch switches must not be reachable in Release. The launch-argument names exist only inside
+          # #if DEBUG code, so a correct Release binary has no such string. (The SwiftUI background modifier used to be
+          # called skScreen, which put that word into the Release symbols; it is skBackground now.)
+          # The strings go to a file first: a grep -q on a pipe could end the pipe early and hide a match under pipefail.
+          strings -a "$BIN" > "$RUNNER_TEMP/release-strings.txt"
+          if ! grep -q "RewardedGate" "$RUNNER_TEMP/release-strings.txt"; then echo "strings output looks empty, cannot check for debug switches" && exit 1; fi
+          for SWITCH in skNoAds skScreen; do
+            if grep -q "$SWITCH" "$RUNNER_TEMP/release-strings.txt"; then echo "$SWITCH debug switch found in Release" && exit 1; fi
+          done
 
       - name: Create distribution certificate and profile (short-lived)
         env:

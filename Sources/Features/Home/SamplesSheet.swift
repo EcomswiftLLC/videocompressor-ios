@@ -31,7 +31,7 @@ struct SamplesSheet: View {
                 .padding(SK.Space.m)
                 .skReadable()
             }
-            .skScreen()
+            .skBackground()
             .navigationTitle("Sample clips")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }

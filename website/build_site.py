@@ -155,7 +155,7 @@ FAQ = [
     ("Why can't a video be made smaller?",
      "<p>Every video has a floor. A long clip squeezed into a few megabytes needs a very low bitrate, and below a point the picture turns to blocks. When your target is lower than that, Shrinkly says so and suggests what to change: a lower resolution, a lower frame rate, HEVC, a shorter clip with the trim tool, or a bigger target.</p>"),
     ("Which formats can it open?",
-     "<p>Videos that iOS plays, such as MP4, MOV and M4V, and many that it does not, such as MKV, AVI, WebM, WMV, FLV, MPEG and TS, which are read with the open-source FFmpeg library built into the app. The result is saved as an MP4 or MOV in H.264 or HEVC. See the table on this page for the list.</p>"),
+     "<p>Videos that iOS plays, such as MP4, MOV and M4V, and many that it does not, such as MKV, AVI, WebM, WMV, FLV, MPEG and TS, which are read with the open-source FFmpeg library built into the app. The result is always saved as an MP4, in H.264 or HEVC. See the table on this page for the list.</p>"),
     ("Does it work with protected videos?",
      "<p>No. Videos protected by digital rights management (DRM), such as purchases and rentals from streaming or download stores, cannot be read by any app other than the one that sold them. Shrinkly shows a clear message when it meets one and does not try to bypass protection.</p>"),
     ("Why am I asked to watch an ad?",
@@ -314,7 +314,7 @@ def build_index():
       <div class="section-body">
         <dl class="defs">
           <div><dt>By size, by quality, or by preset</dt><dd>Drag a slider or type a number of megabytes and see the estimate move. Or pick a quality level and let the size follow. Presets cover WhatsApp, Telegram, Discord, Email (25 MB), Instagram and Reels, TikTok, X, YouTube Shorts and Messages.</dd></div>
-          <div><dt>Batch compress, and watch the total grow</dt><dd>Add as many videos as you like and compress them in one queue, with progress and a cancel button. A counter keeps the running total of space you saved, such as &ldquo;You saved 3.4 GB&rdquo;.</dd></div>
+          <div><dt>Batch compress, and watch the total grow</dt><dd>Add up to 20 videos and compress them in one queue, with progress and a cancel button. A counter keeps the running total of space you saved, such as &ldquo;You saved 3.4 GB&rdquo;.</dd></div>
           <div><dt>Compare before you save</dt><dd>See the original and the compressed video side by side, with both file sizes, so you can judge the quality yourself.</dd></div>
           <div><dt>H.264 for compatibility, HEVC for smaller files</dt><dd>H.264 plays almost everywhere. HEVC makes a smaller file at the same quality, and plays on recent phones, tablets and computers. You choose.</dd></div>
           <div><dt>Control the details</dt><dd>Lower the resolution, reduce 60 frames per second to 30 or 24, change or mute the audio, strip location and other metadata, and trim the clip, when a size target needs more than one lever.</dd></div>
@@ -334,7 +334,7 @@ def build_index():
           <table class="formats">
             <caption>What Shrinkly can open and what it saves</caption>
             <tbody>
-              <tr><th scope="row">Plays natively in iOS</th><td>MP4, MOV, M4V, 3GP, HEVC video, Live Photo video, slo-mo and Cinematic clips, ProRes MOV</td></tr>
+              <tr><th scope="row">Plays natively in iOS</th><td>MP4, MOV, M4V, 3GP, HEVC video, slo-mo and Cinematic clips, ProRes MOV</td></tr>
               <tr><th scope="row">Opened by the built-in FFmpeg</th><td>MKV, WebM, AVI, WMV, ASF, FLV, MPG and MPEG, VOB, TS, M2TS and MTS, OGV, DV, AV1 (decode), VP8 and VP9</td></tr>
               <tr><th scope="row">Saved as</th><td>MP4, with H.264 or HEVC video and AAC audio</td></tr>
               <tr><th scope="row">Cannot be processed</th><td>Files protected by DRM (such as store purchases and rentals), and encrypted files that need a password</td></tr>
@@ -416,7 +416,7 @@ def build_support():
         ("My result is a bit bigger than my target",
          "<p>Size targets are aimed at, not guaranteed to the byte. Complex scenes, a high frame rate and audio can all push the result over. Lower the target a few percent and run it again, or choose a lower resolution. Your original is never changed, so you can try again as often as you like.</p>"),
         ("Which video formats work?",
-         "<p>Shrinkly opens MP4, MOV, M4V, 3GP, HEVC and ProRes video that iOS plays by itself, and many formats iOS does not play: MKV, WebM, AVI, WMV, ASF, FLV, MPEG, VOB, TS, M2TS, MTS, OGV, DV and others, through a built-in open-source engine. It saves the result as MP4 or MOV with H.264 or HEVC video and AAC audio.</p>"
+         "<p>Shrinkly opens MP4, MOV, M4V, 3GP, HEVC and ProRes video that iOS plays by itself, and many formats iOS does not play: MKV, WebM, AVI, WMV, ASF, FLV, MPEG, VOB, TS, M2TS, MTS, OGV, DV and others, through a built-in open-source engine. It always saves the result as an MP4 with H.264 or HEVC video and AAC audio.</p>"
          "<p>If a file does not open, write to us with the file extension and, if you can, the program that made it. We cannot promise that every unusual file will open, but we want to know about the ones that do not.</p>"),
         ("Why does it say my video is protected?",
          "<p>Videos bought, rented or downloaded from streaming and download stores are protected by digital rights management (DRM). Only the store's own app can play them, and no other app can read them. Shrinkly cannot process these files, and it does not try to bypass the protection. Videos you recorded yourself, or files without protection, work normally.</p>"),

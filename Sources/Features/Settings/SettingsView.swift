@@ -68,7 +68,7 @@ struct SettingsView: View {
                 .padding(SK.Space.m)
                 .skReadable()
             }
-            .skScreen()
+            .skBackground()
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() } } }
@@ -144,7 +144,7 @@ struct LicencesView: View {
             .padding(SK.Space.m)
             .skReadable()
         }
-        .skScreen()
+        .skBackground()
         .navigationTitle("Licences")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -185,7 +185,7 @@ struct FormatsView: View {
                 .padding(SK.Space.m)
                 .skReadable()
             }
-            .skScreen()
+            .skBackground()
             .navigationTitle("Formats")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() } } }

@@ -36,7 +36,7 @@ struct RunView: View {
             .skReadable()
         }
         .scrollIndicators(.hidden)
-        .skScreen()
+        .skBackground()
         .navigationTitle(model.isRunning ? "Compressing" : "Done")
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)

@@ -183,6 +183,13 @@ final class FormatSupportTests: XCTestCase {
         XCTAssertEqual(FormatSupport.route(forExtension: "pdf"), .unsupported)
     }
 
+    /// A HEIC file is a still image and the picker only offers videos (Live Photos are not offered), so neither is promised.
+    func testStillImagesAndLivePhotosAreNotPromised() {
+        XCTAssertEqual(FormatSupport.route(forExtension: "heic"), .unsupported)
+        let promised = FormatSupport.promised.map { $0.formats }.joined(separator: " ").lowercased()
+        XCTAssertFalse(promised.contains("live photo"))
+    }
+
     func testNativeAndFFmpegSetsDoNotOverlap() {
         XCTAssertTrue(FormatSupport.nativeExtensions.isDisjoint(with: FormatSupport.ffmpegExtensions))
     }
@@ -213,5 +220,64 @@ final class FormatSupportTests: XCTestCase {
     func testByteFormatting() {
         XCTAssertFalse(ByteFormat.string(1_500_000).isEmpty)
         XCTAssertEqual(ByteFormat.megabytes(2_500_000), 2.5, accuracy: 0.001)
+    }
+}
+
+/// Stops that come before a pump exists must still reach it, or the pump waits for ever (cancel / writer-failure race).
+final class PumpSetTests: XCTestCase {
+    private final class FakePump: Stoppable {
+        private let lock = NSLock()
+        private var count = 0
+        var stops: Int { lock.lock(); defer { lock.unlock() }; return count }
+        func stop() { lock.lock(); count += 1; lock.unlock() }
+    }
+
+    func testStopReachesPumpsAlreadyAdded() {
+        let set = PumpSet()
+        let a = FakePump(), b = FakePump()
+        set.add(a); set.add(b)
+        set.stopAll()
+        XCTAssertGreaterThanOrEqual(a.stops, 1)
+        XCTAssertGreaterThanOrEqual(b.stops, 1)
+    }
+
+    func testStopBeforeAddStopsTheLatePump() {
+        let set = PumpSet()
+        let first = FakePump(), late = FakePump()
+        set.add(first)
+        set.stopAll()          // the first pump failed while the second was still being set up
+        set.add(late)
+        XCTAssertGreaterThanOrEqual(first.stops, 1)
+        XCTAssertEqual(late.stops, 1, "a pump added after the stop must be stopped as it arrives")
+    }
+
+    func testStopWithNothingAddedYetStillLatches() {
+        let set = PumpSet()
+        set.stopAll()
+        let late = FakePump()
+        set.add(late)
+        XCTAssertEqual(late.stops, 1)
+    }
+
+    func testClearAfterStopKeepsTheLatch() {
+        let set = PumpSet()
+        set.stopAll()
+        set.clear()
+        let late = FakePump()
+        set.add(late)
+        XCTAssertEqual(late.stops, 1)
+    }
+
+    func testConcurrentAddAndStopNeverMissesAPump() {
+        for _ in 0..<200 {
+            let set = PumpSet()
+            let pumps = (0..<4).map { _ in FakePump() }
+            let done = expectation(description: "added")
+            done.expectedFulfillmentCount = 2
+            DispatchQueue.global().async { pumps.forEach { set.add($0) }; done.fulfill() }
+            DispatchQueue.global().async { set.stopAll(); done.fulfill() }
+            wait(for: [done], timeout: 5)
+            pumps.forEach { XCTAssertGreaterThanOrEqual($0.stops, 1) }
+        }
     }
 }

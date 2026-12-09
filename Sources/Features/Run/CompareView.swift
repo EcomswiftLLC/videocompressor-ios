@@ -55,7 +55,7 @@ struct CompareView: View {
                 .padding(SK.Space.m)
                 .skReadable()
             }
-            .skScreen()
+            .skBackground()
             .navigationTitle(job.item.info.displayName)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() } } }

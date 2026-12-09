@@ -4,7 +4,7 @@ import Foundation
 enum FormatSupport {
     /// Containers AVFoundation reads on every iPhone and iPad.
     static let nativeExtensions: Set<String> = [
-        "mp4", "mov", "m4v", "3gp", "3g2", "heic", "hevc", "qt"
+        "mp4", "mov", "m4v", "3gp", "3g2", "hevc", "qt"
     ]
 
     /// Containers that need the bundled FFmpeg engine.
@@ -26,7 +26,7 @@ enum FormatSupport {
 
     /// Short, honest list for the store page and the in-app formats screen.
     static let promised: [(group: String, formats: String)] = [
-        ("Phone and camera", "MP4, MOV, M4V, 3GP, HEVC, ProRes, slo-mo, Cinematic, Live Photo video"),
+        ("Phone and camera", "MP4, MOV, M4V, 3GP, HEVC, ProRes, slo-mo, Cinematic"),
         ("Computer and download", "MKV, WebM, AVI, WMV, FLV, MPEG, VOB, TS, MTS, MXF"),
         ("Web and old formats", "OGV, RM, DV, GIF, animated WebP, AV1, VP8, VP9")
     ]
