@@ -53,7 +53,7 @@ jobs:
           grep -E "BUILD" build/release-build.log | tail -n 3
           # The debug launch switches (-skScreen, -skNoAds) must not exist in the Release binary. Same check as release.yml,
           # run here on every build so a leak shows up before a release. Symbols are not stripped in this build, so it is stricter.
-          BIN=$(find build/dd-release/Build/Products -maxdepth 2 -path "*Shrinkly.app/Shrinkly" | head -1)
+          BIN=$(find build/dd-release/Build/Products -maxdepth 3 -path "*Shrinkly.app/Shrinkly" | head -1)
           test -n "$BIN" || { echo "Release binary not found"; exit 1; }
           strings -a "$BIN" > build/release-strings.txt
           grep -q "RewardedGate" build/release-strings.txt || { echo "strings output looks empty, cannot check for debug switches"; exit 1; }
