@@ -3,7 +3,7 @@ Make big videos small. Shrinkly shrinks a video to the size you choose, in MB, o
 SHRINK TO A SIZE
 - Set a target in MB with a slider or by typing it, and see a live estimate before you start
 - Or choose a quality level and let the size follow
-- Shrinkly aims for your target. If a clip cannot reach it without turning to blocks, the app tells you and suggests what to change
+- Shrinkly aims for your target. If a clip cannot reach it without turning to blocks, the app tells you and suggests a lower resolution
 - Ten ready presets for popular chat apps, social video, email (25 MB), text messages and the smallest possible file. Services change their limits, so check the preset's target against the app you are sending to
 
 BATCH AND "YOU SAVED"
