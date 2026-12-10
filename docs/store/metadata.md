@@ -87,7 +87,7 @@ Facts behind the wording (re-verify against the shipped build before every submi
 Welcome to Shrinkly. Shrink videos to a size in MB or a quality level, use presets for chat apps, email and more, compress a batch, and compare before and after. No account needed.
 ```
 
-## App Review notes (3141 of 4000)
+## App Review notes (3213 of 4000)
 
 ```
 Shrinkly makes videos smaller, on the device. There is no account, no login and nothing to unlock. No video library is needed: four sample clips are built in.
@@ -111,7 +111,7 @@ ONLY WITH CERTAIN CONTENT OR DEVICES
 - MKV, AVI, WebM, WMV, FLV, MPEG, TS and similar files are read with the built-in FFmpeg libraries. DRM-protected video cannot be processed and a message says so.
 
 ADS
-Free, with Google AdMob. The only ad in the app is a banner at the bottom of the Home screen, shown once one has loaded. No other screen shows an ad. Saving, sharing and exporting are never gated: Save to Photos, Share and Save to Files run at once, every time, for one video or a batch, with no ad, wait or alert before them. Home's "How it works" and Settings say that the Home banner is the only ad. To report an ad: Settings (gear) > Help > "Report an ad" opens an email to support@ecomswiftllc.com; without a mail app it shows the address with a "Copy address" button.
+Free, with Google AdMob. The only ad in the app is a banner at the bottom of the Home screen, shown once one has loaded. No other screen shows an ad. Saving, sharing and exporting are never gated: Save to Photos, Share and Save to Files run at once, every time, for one video or a batch, with no ad, wait or alert before them. Home's "How it works" says "Shrinkly is free and shows a banner ad on this screen", and Settings says "Its only ad is a banner on the Home screen." To report an ad: Settings (gear) > Help > "Report an ad" opens an email to support@ecomswiftllc.com; without a mail app it shows the address with a "Copy address" button.
 
 CONSENT AND TRACKING
 There is no welcome screen. Shortly after Home appears, Google's consent form is shown only where required, then Apple's tracking prompt if ads are allowed. The app works the same either way.

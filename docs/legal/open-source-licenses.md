@@ -9,22 +9,23 @@
 **Contact:** support@ecomswiftllc.com
 **Last updated:** December 9, 2026
 
-Shrinkly is built with open-source software. This page lists it, gives the licences, and explains how to get the source code. The same information is in Settings, under Open-source licences, in the app.
+Shrinkly is built with open-source software. This page lists it, explains how to get the source code, and reproduces the copyright notices and the full licence texts of every library in the app's FFmpeg framework, at the end of the page. A summary is in Settings, under Open-source licences, in the app.
 
 ## FFmpeg (GNU Lesser General Public License, version 2.1 or later)
 
-Shrinkly uses FFmpeg libraries (libavformat, libavcodec, libavfilter, libswscale, libswresample and libavutil), version 7.1.1, to read video formats that iOS cannot read by itself, such as MKV, AVI, WebM, WMV, FLV and TS. FFmpeg is configured without --enable-gpl, --enable-version3 and --enable-nonfree, so it is licensed under the GNU Lesser General Public License (LGPL), version 2.1 or later. The licence text is at https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html and the FFmpeg project is at https://ffmpeg.org/. FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project. Shrinkly is not affiliated with or endorsed by the FFmpeg project.
+Shrinkly uses FFmpeg libraries (libavformat, libavcodec, libavfilter, libswscale, libswresample and libavutil), version 7.1.1, to read video formats that iOS cannot read by itself, such as MKV, AVI, WebM, WMV, FLV and TS. FFmpeg is configured without --enable-gpl, --enable-version3 and --enable-nonfree, so it is licensed under the GNU Lesser General Public License (LGPL), version 2.1 or later. The full licence text is reproduced below, and the FFmpeg project is at https://ffmpeg.org/. FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project. Shrinkly is not affiliated with or endorsed by the FFmpeg project.
 
-FFmpeg is included as a dynamic framework (FFmpegLGPL.xcframework), not compiled into the app's own code. It is built, unmodified, by the open scripts at https://github.com/EcomswiftLLC/ffmpeg-ios-lgpl (build script scripts/build.sh and exact versions in scripts/versions.env). No upstream source is modified.
+FFmpeg is included as a dynamic framework (FFmpegLGPL.xcframework, release v7.1.1-3), not compiled into the app's own code. It is built, unmodified, by the open scripts at https://github.com/EcomswiftLLC/ffmpeg-ios-lgpl (build script scripts/build.sh and exact versions in scripts/versions.env). No upstream source is modified. Its configure options are: --disable-gpl --disable-nonfree --disable-version3 --enable-zlib --enable-videotoolbox --enable-audiotoolbox --enable-libvpx --enable-libopus --enable-libvorbis --enable-libtheora --enable-libmp3lame --enable-libwebp --enable-libdav1d (zlib is the copy that is part of iOS, not a bundled one).
 
 ## Other libraries in the same framework
 
-- libvpx (VP8 and VP9), version 1.14.1, BSD 3-Clause
+- libvpx (VP8 and VP9), version 1.14.1, BSD 3-Clause, with Google's additional patent grant
 - libopus, version 1.5.2, BSD 3-Clause
 - libvorbis, version 1.3.7, BSD 3-Clause
+- libtheora (Theora video), version 1.1.1, BSD 3-Clause
 - libogg, version 1.3.5, BSD 3-Clause
-- LAME (libmp3lame), version 3.100, LGPL 2.1 or later
-- libwebp, version 1.4.0, BSD 3-Clause
+- LAME (libmp3lame, encoder only), version 3.100, GNU Library General Public License, version 2 or later
+- libwebp (with libsharpyuv and libwebpmux), version 1.4.0, BSD 3-Clause, with Google's additional patent grant
 - dav1d (AV1 decoder), version 1.5.0, BSD 2-Clause
 
 How the app encodes: videos that iOS reads by itself (such as MP4, MOV and M4V) are compressed with Apple's AVFoundation, which encodes the picture as H.264 or HEVC with the device's hardware encoder and the sound as AAC with Apple's built-in AAC encoder. Videos that are read with FFmpeg (such as MKV, AVI, WebM and WMV) are decoded by FFmpeg; their picture is encoded as H.264 or HEVC by the same Apple hardware encoder (VideoToolbox, through FFmpeg's h264_videotoolbox and hevc_videotoolbox), and their sound is encoded as AAC by FFmpeg's own AAC encoder, which is part of libavcodec and covered by the LGPL above. The app does not include x264, x265 or fdk-aac.
@@ -45,11 +46,17 @@ The app uses the Google Mobile Ads SDK and Google's User Messaging Platform SDK 
 
 ## Fonts on this website
 
-The pages of this website use the typefaces Fraunces and Inter, which are licensed under the SIL Open Font License, version 1.1 (https://openfontlicense.org/). They are served from this website, not from another host. The app itself uses the system fonts of iOS.
+The headings of this website use the typeface Fraunces, which is licensed under the SIL Open Font License, version 1.1 (https://openfontlicense.org/). It is served from this website, not from another host, and its licence file is at https://ecomswiftllc.github.io/shrinkly/assets/fonts/OFL-Fraunces.txt. Body text uses your device's system font. The app itself uses the system fonts of iOS.
 
 ## Sample videos
 
 The sample clips in the app are from Pexels and used under the Pexels License (https://www.pexels.com/license/). Creators: Nui MALAMA, Evgenij Mikhailov, Ndumiso Mvelase and Dmitry Marchenkov.
+
+## Copyright notices and licence texts
+
+Below, unchanged, are the licence files of each library, copied from the upstream source release that the framework is built from. The BSD licences require these notices and disclaimers to be reproduced; the LGPL texts are the licences under which FFmpeg and LAME are used.
+
+[[third-party-licence-texts]]
 
 ## Contact
 

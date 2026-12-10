@@ -190,6 +190,9 @@ table.formats tr:last-child th, table.formats tr:last-child td { border-bottom: 
 .page .faq .answer ol { margin: 0 0 1rem; padding-left: 1.2rem; }
 .page .faq .answer ol li { color: var(--mist); }
 .page .doc a { overflow-wrap: anywhere; }
+.page .doc h3 { font-size: 1.15rem; margin: 2rem 0 .3rem; }
+.page .doc .licence-file { margin: 1rem 0 .35rem; color: var(--ivory); font-weight: 600; }
+.page .doc pre.licence { margin: 0 0 1rem; padding: .9rem 1rem; background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px; color: var(--ivory); font: .8rem/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* footer */
 .site-footer { background: var(--surface); border-top: 1px solid var(--hairline); margin-inline: calc(var(--gutter) * -1) calc(var(--gutter-r) * -1); padding: 2.5rem var(--gutter-r) 3rem var(--gutter); }

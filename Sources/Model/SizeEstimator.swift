@@ -103,7 +103,9 @@ enum SettingsResolver {
 
         var trimDuration = info.duration
         var trim: ClosedRange<Double>? = nil
-        if let s = settings.trimStart, let e = settings.trimEnd, e - s > 0.2, e - s < info.duration - 0.05 {
+        // A trim is used only when it fits inside this clip; a range made for another (longer) clip is ignored.
+        if let s = settings.trimStart, let e = settings.trimEnd,
+           s >= 0, e <= info.duration + 0.05, e - s > 0.2, e - s < info.duration - 0.05 {
             trim = s...e
             trimDuration = e - s
         }

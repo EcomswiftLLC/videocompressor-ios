@@ -41,6 +41,8 @@ final class AppModel: ObservableObject {
     @Published var isRunning = false
 
     private var runTask: Task<Void, Never>?
+    /// The single video the current trim was made for. A trim never carries over to another video.
+    private var trimOwner: UUID?
     private var backgroundTask: UIBackgroundTaskIdentifier = .invalid
 
     var results: [CompressionResult] {
@@ -86,12 +88,20 @@ final class AppModel: ObservableObject {
         syncSettingsToItems()
     }
 
-    /// New files start from the quality default; a preset stays selected when the person already picked one.
+    /// A trim belongs to one video. It is kept only while that same video is the only one in the list, so it is
+    /// cleared when a second video is added, when the video is removed or replaced, and when the list starts over.
+    /// A preset and the other settings stay as the person left them.
     private func syncSettingsToItems() {
-        if items.count != 1 {
-            settings.trimStart = nil
-            settings.trimEnd = nil
+        let single = items.count == 1 ? items[0].id : nil
+        if single == nil || single != trimOwner {
+            clearTrim()
         }
+        trimOwner = single
+    }
+
+    private func clearTrim() {
+        settings.trimStart = nil
+        settings.trimEnd = nil
     }
 
     func applyPreset(_ preset: CompressionPreset) {
@@ -169,6 +179,8 @@ final class AppModel: ObservableObject {
         items = []
         path = []
         isRunning = false
+        clearTrim()
+        trimOwner = nil
         Workspace.clearAll()
     }
 

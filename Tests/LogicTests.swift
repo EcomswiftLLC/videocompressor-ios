@@ -124,6 +124,31 @@ final class ResolverTests: XCTestCase {
         XCTAssertNil(SettingsResolver.resolve(info: info(), settings: s).spec.trim)
     }
 
+    func testTrimOutsideTheClipIsIgnored() {
+        var s = CompressionSettings()
+        // Made for a 60 s clip, applied to a 12 s clip: the end is past the clip, so no trim.
+        s.trimStart = 30; s.trimEnd = 45
+        XCTAssertNil(SettingsResolver.resolve(info: info(duration: 12), settings: s).spec.trim)
+        s.trimStart = 5; s.trimEnd = 12.5
+        XCTAssertNil(SettingsResolver.resolve(info: info(duration: 12), settings: s).spec.trim)
+        s.trimStart = -1; s.trimEnd = 5
+        XCTAssertNil(SettingsResolver.resolve(info: info(duration: 12), settings: s).spec.trim)
+        // Within the small allowance for rounding at the end it still applies.
+        s.trimStart = 5; s.trimEnd = 12.04
+        XCTAssertEqual(SettingsResolver.resolve(info: info(duration: 12), settings: s).spec.trim, 5...12.04)
+        s.trimStart = 2; s.trimEnd = 8
+        let r = SettingsResolver.resolve(info: info(duration: 12), settings: s)
+        XCTAssertEqual(r.spec.trim, 2...8)
+    }
+
+    func testIgnoredTrimDoesNotShortenTheEstimate() {
+        var s = CompressionSettings()
+        s.trimStart = 30; s.trimEnd = 45
+        let trimmedAway = SettingsResolver.resolve(info: info(duration: 12), settings: s)
+        let untrimmed = SettingsResolver.resolve(info: info(duration: 12), settings: CompressionSettings())
+        XCTAssertEqual(trimmedAway.estimatedBytes, untrimmed.estimatedBytes)
+    }
+
     func testResolutionAndFPSCaps() {
         var s = CompressionSettings()
         s.maxLongSide = 1280

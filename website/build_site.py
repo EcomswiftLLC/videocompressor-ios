@@ -30,7 +30,7 @@ OUT = Path(os.environ.get("SHRINKLY_SITE_OUT") or SRC_SITE)
 LEGAL = ROOT / "docs" / "legal"
 
 BASE = "https://ecomswiftllc.github.io/shrinkly/"
-UPDATED = "2026-11-19"
+UPDATED = "2026-12-09"
 SITE_NAME = "Video Compressor: Shrinkly"
 
 
@@ -153,7 +153,7 @@ FAQ = [
     ("How do I get a video under a size limit?",
      "<p>Choose the video, then pick a preset such as WhatsApp or Email, or type the size you need in MB. Shrinkly shows an estimate before it starts and aims for that size. Presets are starting points, and services change their limits, so check the target in the preset against the current limit of the app you are sending to.</p>"),
     ("Why can't a video be made smaller?",
-     "<p>Every video has a floor. A long clip squeezed into a few megabytes needs a very low bitrate, and below a point the picture turns to blocks. When your target is lower than that, Shrinkly says so and suggests what to change: a lower resolution, a lower frame rate, HEVC, a shorter clip with the trim tool, or a bigger target.</p>"),
+     "<p>Every video has a floor. A long clip squeezed into a few megabytes needs a very low bitrate, and below a point the picture turns to blocks. When your target is that low, Shrinkly shows a note before it starts that the picture will look soft, and suggests a lower resolution. Other changes also help, and you can make them yourself under Advanced: a lower frame rate, HEVC instead of H.264, a shorter clip with the trim tool (for a single video), or a bigger target.</p>"),
     ("Which formats can it open?",
      "<p>Videos that iOS plays, such as MP4, MOV and M4V, and many that it does not, such as MKV, AVI, WebM, WMV, FLV, MPEG and TS, which are read with the open-source FFmpeg library built into the app. The result is always saved as an MP4, in H.264 or HEVC. See the table on this page for the list.</p>"),
     ("Does it work with protected videos?",
@@ -355,7 +355,7 @@ def build_index():
           <li>You pick videos with the iOS photo picker, so Shrinkly sees only what you choose</li>
           <li>Saving to your library uses add-only permission</li>
           <li>No upload, no cloud queue, no online converter</li>
-          <li>Temporary working files are deleted when a job ends</li>
+          <li>Working copies and results are deleted when you start over, or the next time the app opens</li>
           <li>No account, no sign-in, no subscription</li>
         </ul>
         <p>The only outside service is the ad network. The <a href="privacy/">privacy policy</a> explains what it collects.</p>
@@ -407,7 +407,7 @@ def build_support():
     desc = "Get help with Shrinkly: contact details, and answers about hitting a size target, why a video cannot be smaller, supported formats, protected video, ads and saving."
     items = [
         ("How do I get a video under a size limit?",
-         "<ol><li>Choose the video, or several.</li><li>Open the size options and tap a preset such as WhatsApp or Email, or type the size in MB.</li><li>Check the estimate shown under the slider. If it says the target is too low for the length of the clip, raise the target, lower the resolution, or trim the clip.</li><li>Start. When it finishes, look at the result sizes and use Compare to check the quality, then save or share.</li></ol>"
+         "<ol><li>Choose the video, or several.</li><li>Open the size options and tap a preset such as WhatsApp or Email, or type the size in MB.</li><li>Check the estimate shown under the slider. If a note says the size is very small and the picture will look soft, raise the target, lower the resolution, or trim the clip.</li><li>Start. When it finishes, look at the result sizes and use Compare to check the quality, then save or share.</li></ol>"
          "<p>The size you ask for is a target. The real file is usually close to it, and can be a little over or under. If a file must stay below a hard limit, set the target a little below the limit.</p>"),
         ("Why can't my video be made smaller?",
          "<p>A video has a lowest useful size. The file size is roughly the bitrate times the length, so a long video squeezed into a few megabytes ends up with a bitrate so low that the picture turns into blocks. Shrinkly keeps a quality floor instead of giving you an unwatchable file, and tells you when your target is below it.</p>"
@@ -428,7 +428,7 @@ def build_support():
         ("H.264 or HEVC?",
          "<p>H.264 plays almost everywhere, including older phones, computers, TVs and every messaging app. HEVC (also called H.265) gives a smaller file at the same quality, but some older devices, websites and apps cannot play it. If you are not sure, choose H.264. If you need the smallest possible file for an Apple device, choose HEVC.</p>"),
         ("Does it remove my location from the video?",
-         "<p>Yes, if you turn on the option to strip location and other metadata in the advanced options. The compressed copy is then written without them. Your original keeps its metadata.</p>"),
+         "<p>Yes, by default. The option Remove location and metadata, under Advanced, is on unless you turn it off, and the compressed copy is then written without the location and other metadata. Turn it off to keep them in the copy. Your original keeps its metadata either way.</p>"),
         ("I want to change my ad or tracking choice",
          "<p>Open Settings in the app and look for the Ad privacy choices row, which appears where the law requires it. You can also change tracking in iOS Settings under Privacy and Security, then Tracking, and reset your advertising identifier there.</p>"),
         ("I saw an ad that seems wrong",
@@ -494,6 +494,60 @@ def inline(text):
     return "".join(parts)
 
 
+# Licence texts of every library in FFmpegLGPL.framework (release v7.1.1-3 of EcomswiftLLC/ffmpeg-ios-lgpl, versions
+# from its scripts/versions.env, configure line from its ffmpeg-config-iphoneos.mak). Each file in
+# docs/legal/third-party/ is copied byte for byte from the upstream source tarball that scripts/build.sh downloads,
+# and is printed on the licences page unchanged, where the line [[third-party-licence-texts]] stands in the Markdown.
+THIRD_PARTY_DIR = LEGAL / "third-party"
+THIRD_PARTY = [
+    ("FFmpeg 7.1.1", "ffmpeg-7.1.1.tar.xz from https://ffmpeg.org/releases/", [
+        ("LICENSE.md", "ffmpeg-7.1.1-LICENSE.md"),
+        ("COPYING.LGPLv2.1 (the full text of the GNU Lesser General Public License, version 2.1)", "ffmpeg-7.1.1-COPYING.LGPLv2.1"),
+    ]),
+    ("libvpx 1.14.1", "libvpx v1.14.1 from https://github.com/webmproject/libvpx", [
+        ("LICENSE", "libvpx-1.14.1-LICENSE"),
+        ("PATENTS", "libvpx-1.14.1-PATENTS"),
+    ]),
+    ("libwebp 1.4.0 (with libsharpyuv and libwebpmux)", "libwebp-1.4.0.tar.gz from https://storage.googleapis.com/downloads.webmproject.org/releases/webp/", [
+        ("COPYING", "libwebp-1.4.0-COPYING"),
+        ("PATENTS", "libwebp-1.4.0-PATENTS"),
+    ]),
+    ("Opus 1.5.2 (libopus)", "opus-1.5.2.tar.gz from https://downloads.xiph.org/releases/opus/", [
+        ("COPYING", "opus-1.5.2-COPYING"),
+    ]),
+    ("libvorbis 1.3.7", "libvorbis-1.3.7.tar.gz from https://downloads.xiph.org/releases/vorbis/", [
+        ("COPYING", "libvorbis-1.3.7-COPYING"),
+    ]),
+    ("libtheora 1.1.1", "libtheora-1.1.1.tar.gz from https://downloads.xiph.org/releases/theora/", [
+        ("COPYING", "libtheora-1.1.1-COPYING"),
+        ("LICENSE", "libtheora-1.1.1-LICENSE"),
+    ]),
+    ("libogg 1.3.5", "libogg-1.3.5.tar.gz from https://downloads.xiph.org/releases/ogg/", [
+        ("COPYING", "libogg-1.3.5-COPYING"),
+    ]),
+    ("dav1d 1.5.0", "dav1d-1.5.0.tar.xz from https://downloads.videolan.org/pub/videolan/dav1d/", [
+        ("COPYING", "dav1d-1.5.0-COPYING"),
+    ]),
+    ("LAME 3.100 (libmp3lame, encoder only)", "lame-3.100.tar.gz from https://downloads.sourceforge.net/project/lame/lame/3.100/", [
+        ("Notice at the top of libmp3lame/lame.c", "lame-3.100-libmp3lame-lame.c-header.txt"),
+        ("LICENSE", "lame-3.100-LICENSE"),
+        ("COPYING (the full text of the GNU Library General Public License, version 2)", "lame-3.100-COPYING"),
+    ]),
+]
+
+
+def third_party_html():
+    out = []
+    for name, source, files in THIRD_PARTY:
+        out.append(f"<h3>{html.escape(name)}</h3>")
+        out.append(f'<p class="small">Source: {inline(source)}</p>')
+        for label, fname in files:
+            text = (THIRD_PARTY_DIR / fname).read_text(encoding="utf-8")
+            out.append(f'<p class="small licence-file">{html.escape(label)}</p>')
+            out.append(f'<pre class="licence">{html.escape(text.rstrip(), quote=False)}</pre>')
+    return "\n".join(out)
+
+
 def md_to_html(md):
     md = re.sub(r"<!-- DRAFT-NOTICE-START -->.*?<!-- DRAFT-NOTICE-END -->", "", md, flags=re.S)
     out, para, items = [], [], []
@@ -515,7 +569,10 @@ def md_to_html(md):
 
     for raw in md.splitlines():
         line = raw.rstrip()
-        if line.startswith("# "):
+        if line.strip() == "[[third-party-licence-texts]]":
+            flush_para(); flush_list()
+            out.append(third_party_html())
+        elif line.startswith("# "):
             flush_para(); flush_list()
             title = line[2:].strip()
             out.append(f"<h1>{html.escape(title)}</h1>")
@@ -589,7 +646,7 @@ def main():
     build_legal("terms-of-use.md", "terms", "Terms of Use",
                 "The terms for using Video Compressor: Shrinkly, a free video compressor supported by ads.")
     build_legal("open-source-licenses.md", "licenses", "Open-source licences",
-                "Open-source licences and source code offer for Video Compressor: Shrinkly: FFmpeg under the LGPL 2.1 or later, libvpx, libopus, libvorbis, LAME, libwebp and dav1d.")
+                "Open-source licences and source code offer for Video Compressor: Shrinkly: FFmpeg under the LGPL 2.1 or later, libvpx, libopus, libvorbis, libtheora, libogg, LAME, libwebp and dav1d, with their full licence texts.")
     build_misc()
     print("site built in", OUT)
 

@@ -43,7 +43,9 @@ struct RunView: View {
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 if !model.isRunning {
-                    Button { model.backToSetup() } label: { Label("Settings", systemImage: "chevron.left") }
+                    // "Back", not "Settings": the gear on Home opens the app's Settings, this returns to the compression options.
+                    Button { model.backToSetup() } label: { Label("Back", systemImage: "chevron.left") }
+                        .accessibilityLabel("Back to compression options")
                         .accessibilityIdentifier("backToSetup")
                 }
             }
@@ -53,14 +55,15 @@ struct RunView: View {
         .sheet(item: $compareJob) { job in CompareView(job: job) }
         .sheet(isPresented: $showShare) {
             ShareSheet(items: shareItems) { completed in
-                if completed { showShare = false; succeeded() }
+                // Only a completed share counts as exported; closing the sheet does not.
+                if completed { exported = true; showShare = false; succeeded() }
             }
             .ignoresSafeArea()
         }
         .sheet(isPresented: $showFiles) {
             FilesExporter(urls: model.results.map(\.outputURL)) { saved in
                 showFiles = false
-                if saved { succeeded() }
+                if saved { exported = true; succeeded() }
             }
             .ignoresSafeArea()
         }
@@ -245,12 +248,10 @@ struct RunView: View {
 
     private func exportShare() {
         shareItems = model.results.map(\.outputURL)
-        exported = true
         showShare = true
     }
 
     private func exportFiles() {
-        exported = true
         showFiles = true
     }
 

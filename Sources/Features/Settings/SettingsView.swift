@@ -150,7 +150,7 @@ struct LicencesView: View {
                 Text("""
                 FFmpeg (libavformat, libavcodec, libavfilter, libswscale, libswresample, libavutil) is licensed under the GNU Lesser General Public License, version 2.1 or later. Shrinkly includes it as a separate dynamic framework (FFmpegLGPL.framework), built without any GPL or non-free parts, so you can replace it with your own build of the same libraries.
 
-                Bundled with it: libvpx, libopus, libvorbis and libogg, libwebp and dav1d (BSD licences) and LAME (LGPL 2.1 or later).
+                Bundled with it: libvpx, libopus, libvorbis, libtheora and libogg, libwebp and dav1d (BSD licences) and LAME (GNU LGPL, version 2 or later). Their copyright notices and the full licence texts are on the licences page linked below.
 
                 How Shrinkly encodes: videos iOS reads by itself (such as MP4 and MOV) are encoded by Apple's AVFoundation, as H.264 or HEVC with the hardware encoder and AAC sound with Apple's AAC encoder. Videos read with FFmpeg (such as MKV, AVI and WebM) get the same hardware H.264 or HEVC encoder, through FFmpeg, and their sound is encoded as AAC by FFmpeg's own AAC encoder (part of libavcodec, LGPL). No x264, x265 or fdk-aac is included.
 
