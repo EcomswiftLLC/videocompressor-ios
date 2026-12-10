@@ -135,6 +135,8 @@ final class FirstRunUITests: XCTestCase {
         app.buttons["Settings"].tap()
         XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 10), "Settings has no Done button")
         XCTAssertTrue(app.buttons["licencesRow"].exists || app.staticTexts["Licences and source code"].exists, "Settings has no licences row")
+        // Report an ad (Guideline 2.5.18) is a row in Settings.
+        XCTAssertTrue(app.buttons["reportAdRow"].exists, "Settings has no Report an ad row")
         app.buttons["Done"].tap()
         XCTAssertTrue(app.buttons["chooseVideos"].waitForExistence(timeout: 10))
     }

@@ -3,8 +3,7 @@
 Usage: python tools/make_store_shots_ipad.py <folder-with-CI-pngs> <output-folder>
   e.g. python tools/make_store_shots_ipad.py ci/screenshots-ipad design/store/ipad13
 
-Inputs: home-filled.png, setup-target.png, setup-presets.png, setup-advanced.png, processing.png, result.png,
-compare.png, batch.png, formats.png, settings.png (the `screenshots-ipad` artifact of the shrinkly workflow).
+Inputs: home-filled.png, processing.png, result.png, compare.png, batch.png, formats.png, settings.png (the `screenshots-ipad` artifact of the shrinkly workflow).
 Layout and copy live in tools/store_shots_common.py. Missing captures are skipped and listed, never invented.
 Needs Pillow and numpy.
 """

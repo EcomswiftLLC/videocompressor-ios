@@ -9,7 +9,7 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | Subtitle | Shrink MB for Email & Chat | 26 of 30 |
 | Home screen name | Shrinkly | short on purpose, long names truncate |
 | Promotional text | see below | 118 of 170 |
-| Keywords | compress,resize,reduce,smaller,size,mp4,mkv,avi,mov,webm,convert,hevc,h264,batch,file,gb,trim,wmv | 97 of 100 |
+| Keywords | compress,resize,reduce,smaller,size,mp4,mov,hevc,h264,batch,gb,trim,squeeze,compact,bitrate,storage | 99 of 100 |
 | Description | see below | 2406 of 4000 |
 | What's New (1.0) | see below | 180 of 4000 |
 | Primary category | Photo & Video | |
@@ -29,7 +29,7 @@ Fallback names if Apple says "Video Compressor: Shrinkly" is taken: "Video Compr
 
 Subtitle: "Shrink MB for Email & Chat" uses only words that are not in the name or the keywords (Shrink, MB, Email, Chat), so every word adds a search term. Alternative that also fits 30: "Resize Clips for Email & Chat" (29).
 
-Keyword field rules, checked by code: no word repeated from the name or subtitle, no spaces after commas, no repeated stem, no other app's brand, includes compress, resize, reduce, mp4, mkv and convert. Third-party service names (WhatsApp, Telegram, Discord, TikTok and so on) are not used anywhere in the store copy or the screenshot captions (guideline 2.3.7); inside the app they are only preset names. No price words in the name, subtitle, keywords or promotional text, and no other mobile platform is named. The script checks all of this.
+Keyword field rules, checked by code: no word repeated from the name or subtitle, no spaces after commas, no repeated stem, no other app's brand, includes compress, resize, reduce and mp4, and leaves out converter words (convert, mkv, avi, webm, wmv, flv) so the listing does not overlap with our converter app (guideline 4.3). Third-party service names (WhatsApp, Telegram, Discord, TikTok and so on) are not used anywhere in the store copy, the screenshot captions or the captured screens (guideline 2.3.7); inside the app they are only preset names, so the setup screen with its preset row is not a store capture. No price words in the name, subtitle, keywords or promotional text, and no other mobile platform is named. The script checks all of this.
 
 ## Promotional text (118 of 170)
 
@@ -87,7 +87,7 @@ Facts behind the wording (re-verify against the shipped build before every submi
 Welcome to Shrinkly. Shrink videos to a size in MB or a quality level, use presets for chat apps, email and more, compress a batch, and compare before and after. No account needed.
 ```
 
-## App Review notes (2956 of 4000)
+## App Review notes (3141 of 4000)
 
 ```
 Shrinkly makes videos smaller, on the device. There is no account, no login and nothing to unlock. No video library is needed: four sample clips are built in.
@@ -102,7 +102,7 @@ MAIN FLOW
 OTHER
 - Drag and drop (iPad): drop video files onto Home from Files, Photos or another window.
 - Home also shows "See all supported formats"; after the first result it shows the total space saved and up to five recent items.
-- Settings (gear): support, privacy, terms, Rate Shrinkly (opens the App Store review page), clear the saved counter, open-source licences, and "Ad privacy choices" only where Google's consent rules require it.
+- Settings (gear): support, Report an ad, privacy, terms, Rate Shrinkly (opens the App Store review page), clear the saved counter, open-source licences, and "Ad privacy choices" only where Google's consent rules require it.
 
 ONLY WITH CERTAIN CONTENT OR DEVICES
 - A note appears for HDR videos, when the requested size is very small, or when a video is already compact.
@@ -111,7 +111,7 @@ ONLY WITH CERTAIN CONTENT OR DEVICES
 - MKV, AVI, WebM, WMV, FLV, MPEG, TS and similar files are read with the built-in FFmpeg libraries. DRM-protected video cannot be processed and a message says so.
 
 ADS
-Free, with Google AdMob. The only ad in the app is a banner at the bottom of the Home screen, shown once one has loaded. No other screen shows an ad. Saving, sharing and exporting are never gated: Save to Photos, Share and Save to Files run at once, every time, for one video or a batch, with no ad, wait or alert before them. Home's "How it works" and Settings say that the Home banner is the only ad.
+Free, with Google AdMob. The only ad in the app is a banner at the bottom of the Home screen, shown once one has loaded. No other screen shows an ad. Saving, sharing and exporting are never gated: Save to Photos, Share and Save to Files run at once, every time, for one video or a batch, with no ad, wait or alert before them. Home's "How it works" and Settings say that the Home banner is the only ad. To report an ad: Settings (gear) > Help > "Report an ad" opens an email to support@ecomswiftllc.com; without a mail app it shows the address with a "Copy address" button.
 
 CONSENT AND TRACKING
 There is no welcome screen. Shortly after Home appears, Google's consent form is shown only where required, then Apple's tracking prompt if ads are allowed. The app works the same either way.
@@ -151,7 +151,7 @@ See `docs/store/app-privacy.md`. Summary: tracking Yes (Device ID, Advertising D
 
 `python tools/make_store_shots.py <CI screenshots> design/store/6.9` (6.9-inch, 1290 x 2796) and
 `python tools/make_store_shots_ipad.py <CI screenshots-ipad> design/store/ipad13` (13-inch iPad, 2064 x 2752).
-Capture names: home-filled, setup-target, setup-presets, setup-advanced, processing, result, compare, batch, formats, settings.
+Capture names: home-filled, processing, result, compare, batch, formats, settings (no setup screen: its preset row names third-party services).
 Slides use real captures only; missing captures are skipped. Slide copy is in `tools/store_shots_common.py`.
 
 ## Localisation

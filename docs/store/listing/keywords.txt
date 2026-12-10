@@ -1,1 +1,1 @@
-compress,resize,reduce,smaller,size,mp4,mkv,avi,mov,webm,convert,hevc,h264,batch,file,gb,trim,wmv
+compress,resize,reduce,smaller,size,mp4,mov,hevc,h264,batch,gb,trim,squeeze,compact,bitrate,storage

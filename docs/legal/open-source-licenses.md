@@ -7,7 +7,7 @@
 **App:** Video Compressor: Shrinkly ("Shrinkly")
 **Company:** Ecom Swift LLC, 30 N Gould St #37906, Sheridan, WY 82801, United States
 **Contact:** support@ecomswiftllc.com
-**Last updated:** November 19, 2026
+**Last updated:** December 9, 2026
 
 Shrinkly is built with open-source software. This page lists it, gives the licences, and explains how to get the source code. The same information is in Settings, under Open-source licences, in the app.
 
@@ -27,7 +27,7 @@ FFmpeg is included as a dynamic framework (FFmpegLGPL.xcframework), not compiled
 - libwebp, version 1.4.0, BSD 3-Clause
 - dav1d (AV1 decoder), version 1.5.0, BSD 2-Clause
 
-Hardware H.264 and HEVC encoding and AAC use Apple's VideoToolbox and AudioToolbox frameworks, which are part of iOS. The app does not include x264, x265 or fdk-aac.
+How the app encodes: videos that iOS reads by itself (such as MP4, MOV and M4V) are compressed with Apple's AVFoundation, which encodes the picture as H.264 or HEVC with the device's hardware encoder and the sound as AAC with Apple's built-in AAC encoder. Videos that are read with FFmpeg (such as MKV, AVI, WebM and WMV) are decoded by FFmpeg; their picture is encoded as H.264 or HEVC by the same Apple hardware encoder (VideoToolbox, through FFmpeg's h264_videotoolbox and hevc_videotoolbox), and their sound is encoded as AAC by FFmpeg's own AAC encoder, which is part of libavcodec and covered by the LGPL above. The app does not include x264, x265 or fdk-aac.
 
 ## Your rights under the LGPL, and a written offer of source code
 

@@ -432,7 +432,7 @@ def build_support():
         ("I want to change my ad or tracking choice",
          "<p>Open Settings in the app and look for the Ad privacy choices row, which appears where the law requires it. You can also change tracking in iOS Settings under Privacy and Security, then Tracking, and reset your advertising identifier there.</p>"),
         ("I saw an ad that seems wrong",
-         "<p>Write to us at the address above. Tell us roughly when and where in the app you saw it and what it showed. A screenshot helps. We block ad categories and advertisers through Google AdMob where we can.</p>"),
+         "<p>In the app, open Settings and tap Report an ad. It starts an email to us with the subject filled in; if your device has no mail app set up, it shows our address with a button to copy it. You can also write to the address above. Tell us roughly when you saw the ad and what it showed. A screenshot helps. We block ad categories and advertisers through Google AdMob where we can.</p>"),
         ("I have an idea for a preset or a feature",
          "<p>Send it. We read every message, though we cannot promise to build every idea.</p>"),
     ]

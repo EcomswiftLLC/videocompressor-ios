@@ -14,7 +14,10 @@ LIST = ROOT / "docs/store/listing"
 OUT = ROOT / "docs/store/metadata.md"
 
 LIMITS = {"name": 30, "subtitle": 30, "promo": 170, "keywords": 100, "description": 4000, "whats-new": 4000, "review-notes": 4000}
-REQUIRED_KEYWORDS = ["compress", "resize", "reduce", "mp4", "mkv", "convert"]
+REQUIRED_KEYWORDS = ["compress", "resize", "reduce", "mp4"]
+# Converter words stay out of the keywords, so the listing is about compression and does not overlap with our converter
+# app (guideline 4.3). The app still opens these formats; the description and the formats screen say so.
+EXCLUDED_KEYWORDS = ["convert", "converter", "mkv", "avi", "webm", "wmv", "flv"]
 # other compressor / editor brands that must not appear (WhatsApp, Telegram etc. are named only as preset targets)
 COMPETITORS = ["vidcompact", "video compress", "videoshrink", "handbrake", "clipchamp", "capcut", "inshot", "vsco",
                "panda", "compress videos", "video squeezer", "videoleap", "lightricks"]
@@ -61,6 +64,9 @@ def main():
     for r in REQUIRED_KEYWORDS:
         if r not in kwl:
             errs.append(f"keywords: missing {r}")
+    for r in EXCLUDED_KEYWORDS:
+        if r in kwl:
+            errs.append(f"keywords: '{r}' is a converter word, keep it out (guideline 4.3)")
     seen = {stem(w) for w in words(t["name"] + " " + t["subtitle"])}
     for w in kwl:
         if stem(w) in seen:
@@ -90,8 +96,23 @@ def main():
     if re.search(r"\bAI\b", " ".join(t.values())) or "artificial intelligence" in blob:
         errs.append("'AI' wording is not allowed (no model does the work)")
     for bad in ["best ", "#1", "number one", "award", "5-star", "five star", "guaranteed", "any video", "all formats", "every format"]:
-        if re.search(rf"{re.escape(bad.strip())}", blob):
+        if re.search(rf"\b{re.escape(bad.strip())}", blob):
             errs.append(f"unprovable claim wording: {bad.strip()}")
+    # Screenshot headlines and captions (tools/store_shots_common.py) follow the same rules as the store copy.
+    shots_src = (ROOT / "tools/store_shots_common.py").read_text(encoding="utf-8")
+    slides = re.search(r"^SLIDES = \[(.*?)^\]", shots_src, re.S | re.M)
+    if not slides:
+        errs.append("could not read SLIDES from tools/store_shots_common.py")
+    else:
+        captions = " ".join(re.findall(r'"([^"]*)"', slides.group(1)))
+        for c in THIRD_PARTY:
+            if re.search(rf"\b{re.escape(c)}\b", captions.lower()):
+                errs.append(f"third-party service named in a screenshot caption: {c}")
+        if re.search(r"\bX\b", captions):
+            errs.append("third-party service named in a screenshot caption: X")
+        for name in re.findall(r'^\s*\("([a-z-]+)"', slides.group(1), re.M):
+            if name.startswith("setup"):
+                errs.append(f"store capture '{name}' shows the preset row, which names third-party services")
     if "drm" not in t["description"].lower():
         errs.append("description must say DRM-protected video cannot be processed")
     if errs:
@@ -134,7 +155,7 @@ Fallback names if Apple says "{t['name']}" is taken: {'; '.join(f'"{x}" ({len(x)
 
 Subtitle: "{t['subtitle']}" uses only words that are not in the name or the keywords (Shrink, MB, Email, Chat), so every word adds a search term. Alternative that also fits 30: "Resize Clips for Email & Chat" (29).
 
-Keyword field rules, checked by code: no word repeated from the name or subtitle, no spaces after commas, no repeated stem, no other app's brand, includes compress, resize, reduce, mp4, mkv and convert. Third-party service names (WhatsApp, Telegram, Discord, TikTok and so on) are not used anywhere in the store copy or the screenshot captions (guideline 2.3.7); inside the app they are only preset names. No price words in the name, subtitle, keywords or promotional text, and no other mobile platform is named. The script checks all of this.
+Keyword field rules, checked by code: no word repeated from the name or subtitle, no spaces after commas, no repeated stem, no other app's brand, includes compress, resize, reduce and mp4, and leaves out converter words (convert, mkv, avi, webm, wmv, flv) so the listing does not overlap with our converter app (guideline 4.3). Third-party service names (WhatsApp, Telegram, Discord, TikTok and so on) are not used anywhere in the store copy, the screenshot captions or the captured screens (guideline 2.3.7); inside the app they are only preset names, so the setup screen with its preset row is not a store capture. No price words in the name, subtitle, keywords or promotional text, and no other mobile platform is named. The script checks all of this.
 
 ## Promotional text ({n('promo')})
 
@@ -192,7 +213,7 @@ See `docs/store/app-privacy.md`. Summary: tracking Yes (Device ID, Advertising D
 
 `python tools/make_store_shots.py <CI screenshots> design/store/6.9` (6.9-inch, 1290 x 2796) and
 `python tools/make_store_shots_ipad.py <CI screenshots-ipad> design/store/ipad13` (13-inch iPad, 2064 x 2752).
-Capture names: home-filled, setup-target, setup-presets, setup-advanced, processing, result, compare, batch, formats, settings.
+Capture names: home-filled, processing, result, compare, batch, formats, settings (no setup screen: its preset row names third-party services).
 Slides use real captures only; missing captures are skipped. Slide copy is in `tools/store_shots_common.py`.
 
 ## Localisation

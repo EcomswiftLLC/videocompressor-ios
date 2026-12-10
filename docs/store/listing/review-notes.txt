@@ -10,7 +10,7 @@ MAIN FLOW
 OTHER
 - Drag and drop (iPad): drop video files onto Home from Files, Photos or another window.
 - Home also shows "See all supported formats"; after the first result it shows the total space saved and up to five recent items.
-- Settings (gear): support, privacy, terms, Rate Shrinkly (opens the App Store review page), clear the saved counter, open-source licences, and "Ad privacy choices" only where Google's consent rules require it.
+- Settings (gear): support, Report an ad, privacy, terms, Rate Shrinkly (opens the App Store review page), clear the saved counter, open-source licences, and "Ad privacy choices" only where Google's consent rules require it.
 
 ONLY WITH CERTAIN CONTENT OR DEVICES
 - A note appears for HDR videos, when the requested size is very small, or when a video is already compact.
@@ -19,7 +19,7 @@ ONLY WITH CERTAIN CONTENT OR DEVICES
 - MKV, AVI, WebM, WMV, FLV, MPEG, TS and similar files are read with the built-in FFmpeg libraries. DRM-protected video cannot be processed and a message says so.
 
 ADS
-Free, with Google AdMob. The only ad in the app is a banner at the bottom of the Home screen, shown once one has loaded. No other screen shows an ad. Saving, sharing and exporting are never gated: Save to Photos, Share and Save to Files run at once, every time, for one video or a batch, with no ad, wait or alert before them. Home's "How it works" and Settings say that the Home banner is the only ad.
+Free, with Google AdMob. The only ad in the app is a banner at the bottom of the Home screen, shown once one has loaded. No other screen shows an ad. Saving, sharing and exporting are never gated: Save to Photos, Share and Save to Files run at once, every time, for one video or a batch, with no ad, wait or alert before them. Home's "How it works" and Settings say that the Home banner is the only ad. To report an ad: Settings (gear) > Help > "Report an ad" opens an email to support@ecomswiftllc.com; without a mail app it shows the address with a "Copy address" button.
 
 CONSENT AND TRACKING
 There is no welcome screen. Shortly after Home appears, Google's consent form is shown only where required, then Apple's tracking prompt if ads are allowed. The app works the same either way.

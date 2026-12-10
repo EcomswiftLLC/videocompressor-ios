@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 enum AppLinks {
     static let writeReview = URL(string: "https://apps.apple.com/app/id6836742081?action=write-review")!
@@ -9,12 +10,29 @@ enum AppLinks {
     static let ffmpegSource = URL(string: "https://github.com/EcomswiftLLC/ffmpeg-ios-lgpl")!
 }
 
+/// "Report an ad" in Settings: an email to support with the app name in the subject. When no mail app can take the
+/// link, Settings shows the address with a Copy button instead, so the row always does something.
+enum ReportAd {
+    static let address = "support@ecomswiftllc.com"
+    static let subject = "Report an ad (Shrinkly)"
+    static let body = "What did the ad show, and roughly when did you see it? A screenshot helps if you have one.\n\n"
+
+    static var mailURL: URL {
+        var c = URLComponents()
+        c.scheme = "mailto"
+        c.path = address
+        c.queryItems = [URLQueryItem(name: "subject", value: subject), URLQueryItem(name: "body", value: body)]
+        return c.url!
+    }
+}
+
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @EnvironmentObject private var ads: AdsManager
     @EnvironmentObject private var history: HistoryStore
     @State private var confirmReset = false
+    @State private var showReportAdAddress = false
 
     private var version: String {
         let v = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
@@ -28,6 +46,9 @@ struct SettingsView: View {
                 VStack(alignment: .leading, spacing: SK.Space.l) {
                     group("Help") {
                         link("Support and FAQ", "questionmark.circle", AppLinks.support)
+                        divider
+                        row("Report an ad", "exclamationmark.bubble") { reportAd() }
+                            .accessibilityIdentifier("reportAdRow")
                         divider
                         link("Privacy policy", "hand.raised", AppLinks.privacy)
                         divider
@@ -73,8 +94,20 @@ struct SettingsView: View {
             } message: {
                 Text("Your videos are not touched.")
             }
+            .alert("Report an ad", isPresented: $showReportAdAddress) {
+                Button("Copy address") { UIPasteboard.general.string = ReportAd.address }
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Mail isn't set up on this device. Email \(ReportAd.address) and tell us what the ad showed.")
+            }
         }
         .preferredColorScheme(.dark)
+    }
+
+    private func reportAd() {
+        openURL(ReportAd.mailURL) { accepted in
+            if !accepted { showReportAdAddress = true }
+        }
     }
 
     private var divider: some View { SKHairline().padding(.leading, 52) }
@@ -119,6 +152,8 @@ struct LicencesView: View {
 
                 Bundled with it: libvpx, libopus, libvorbis and libogg, libwebp and dav1d (BSD licences) and LAME (LGPL 2.1 or later).
 
+                How Shrinkly encodes: videos iOS reads by itself (such as MP4 and MOV) are encoded by Apple's AVFoundation, as H.264 or HEVC with the hardware encoder and AAC sound with Apple's AAC encoder. Videos read with FFmpeg (such as MKV, AVI and WebM) get the same hardware H.264 or HEVC encoder, through FFmpeg, and their sound is encoded as AAC by FFmpeg's own AAC encoder (part of libavcodec, LGPL). No x264, x265 or fdk-aac is included.
+
                 The exact versions, the build script and the complete source are published at github.com/EcomswiftLLC/ffmpeg-ios-lgpl. You can also ask for the source by email at support@ecomswiftllc.com for three years after you received this app.
 
                 FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project. Shrinkly is not affiliated with the FFmpeg project.
@@ -151,7 +186,7 @@ struct FormatsView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: SK.Space.m) {
-                    Text("Shrinkly opens almost any video and saves a compact MP4.")
+                    Text("Shrinkly opens many video formats and saves a compact MP4.")
                         .font(SK.Font.title(22)).foregroundStyle(SK.Palette.ivory)
                     SKCard(padding: 0) {
                         VStack(spacing: 0) {

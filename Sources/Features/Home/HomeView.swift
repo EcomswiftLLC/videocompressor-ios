@@ -14,27 +14,26 @@ struct HomeView: View {
 
     var body: some View {
         NavigationStack(path: $model.path) {
-            ZStack(alignment: .bottom) {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: SK.Space.l) {
-                        hero
-                        if history.totalSavedBytes > 0 { savedCard }
-                        actions
-                        formatsRow
-                        if history.entries.isEmpty { howItWorks } else { recent }
-                        Color.clear.frame(height: 70)
-                    }
-                    .padding(.horizontal, SK.Space.m)
-                    .padding(.top, SK.Space.s)
-                    .skReadable()
+            ScrollView {
+                VStack(alignment: .leading, spacing: SK.Space.l) {
+                    hero
+                    if history.totalSavedBytes > 0 { savedCard }
+                    actions
+                    formatsRow
+                    if history.entries.isEmpty { howItWorks } else { recent }
                 }
-                .scrollIndicators(.hidden)
-
-                VStack(spacing: 0) {
-                    BannerAdView()
-                }
-                .frame(maxWidth: .infinity)
-                .background(SK.Palette.ink.opacity(0.0))
+                .padding(.horizontal, SK.Space.m)
+                .padding(.top, SK.Space.s)
+                .padding(.bottom, SK.Space.l)
+                .skReadable()
+            }
+            .scrollIndicators(.hidden)
+            // The banner sits in the bottom safe area, so the scroll view ends above it and it never covers content,
+            // whatever height the adaptive ad chooses.
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                BannerAdView()
+                    .frame(maxWidth: .infinity)
+                    .background(SK.Palette.ink)
             }
             .skBackground()
             .navigationBarTitleDisplayMode(.inline)
@@ -145,7 +144,7 @@ struct HomeView: View {
 
     private var hero: some View {
         VStack(alignment: .leading, spacing: SK.Space.s) {
-            Text("Make any video small enough to send.")
+            Text("Make big videos small enough to send.")
                 .font(SK.Font.display(38))
                 .tracking(-0.6)
                 .foregroundStyle(SK.Palette.ivory)

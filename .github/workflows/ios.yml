@@ -10,8 +10,9 @@ env:
   SCREENS: "home samples setup setup-presets processing result formats settings licences"
 
   # The store captures (`-skScreen <name>`, see Sources/App/DebugScreens.swift): real bundled clips, real views.
-  # They are saved under exactly these names in the store-iphone and store-ipad artifacts.
-  STORE_SHOTS: "home-filled setup-target setup-presets setup-advanced processing result compare batch formats settings"
+  # They are saved under exactly these names in the store-iphone and store-ipad artifacts. The setup screen is left out:
+  # its preset row names third-party services, which must not appear in store screenshots (guideline 2.3.7).
+  STORE_SHOTS: "home-filled processing result compare batch formats settings"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

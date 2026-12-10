@@ -5,8 +5,9 @@ under a short headline in Fraunces (a refined serif, SIL Open Font License, tool
 Above each headline sits the brand motif: a long bar (the original size) with a short glacier-mint bar (what is left).
 Nothing in a slide is drawn UI: if a capture is missing, the slide is skipped and reported, never invented.
 
-Expected raw capture names (PNG, from the CI `-screenshot` runs): home-filled, setup-target, setup-presets,
-setup-advanced, processing, result, compare, batch, formats, settings.
+Expected raw capture names (PNG, from the CI `-screenshot` runs): home-filled, processing, result, compare, batch,
+formats, settings. The setup screen is not captured for the store: its preset row names third-party services
+(WhatsApp, Discord and others), which must not appear in store screenshots (guideline 2.3.7). The presets stay in the app.
 Palette: ink #0C1519, surface #14232A, raised #1D3038, ivory #F2EEE4, mist #8FA3AB, mint #7FE3CF, champagne #E6C98B.
 """
 import sys
@@ -30,9 +31,6 @@ CHAMPAGNE = (230, 201, 139)
 # (capture name, headline lines, supporting line). Copy is limited to what the app does (SPEC.md, App 5).
 SLIDES = [
     ("home-filled", ["Make big videos", "small."], "Pick a clip, pick a size. No account needed."),
-    ("setup-target", ["Pick the exact", "size."], "Drag to a size in MB and Shrinkly aims for it."),
-    ("setup-presets", ["A preset for", "every app."], "Chat apps, email, social video and more."),
-    ("setup-advanced", ["Every detail,", "your call."], "Resolution, frame rate, H.264 or HEVC, audio and metadata."),
     ("processing", ["Made on your", "device."], "Videos are compressed on this device and never uploaded."),
     ("result", ["See exactly what", "you saved."], "Original size, new size and the percentage, side by side."),
     ("compare", ["Check quality", "before you save."], "Slide between the original and the compressed video."),
